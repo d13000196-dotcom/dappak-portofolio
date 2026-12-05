@@ -105,6 +105,9 @@ footer{padding:30px 0;text-align:center;color:#6b7280;font-size:13px}
 .komen-like.liked svg{fill:#f87171}
 .komen-form{margin-top:18px;border-top:1px solid rgba(255,255,255,.12);padding-top:18px}
 .komen-form .inp{margin-bottom:12px}
+html{scroll-behavior:smooth}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .5s ease-out,transform .5s ease-out}
+.reveal.visible{opacity:1;transform:translateY(0)}
 </style>
 </head>
 <body>
@@ -331,5 +334,7 @@ document.getElementById('komenNama').value='';
 document.getElementById('komenIsi').value='';
 document.getElementById('komenCount').textContent=document.querySelectorAll('.komen-item').length;
 }
+const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');io.unobserve(e.target)}})},{threshold:.12});
+document.querySelectorAll('.sec,.proj,.pf-card,.edu,.stat,.music,.komen,.contact').forEach(el=>{el.classList.add('reveal');io.observe(el)});
 </script>
 </body></html>
