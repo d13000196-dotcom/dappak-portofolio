@@ -22,8 +22,11 @@
 .card.flipped{transform:rotateY(180deg)}
 .face{position:absolute;inset:0;border-radius:18px;overflow:hidden;backface-visibility:hidden;border:3px solid #111;box-shadow:0 25px 60px rgba(0,0,0,.7)}
 .face.back{transform:rotateY(180deg);background:#f5f0e6;color:#111;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:20px}
-.front-bg{background:#e8e2d2;color:#0a1a4a;position:absolute;inset:0}
-.front-bg img{width:100%;height:100%;object-fit:cover;object-position:top}
+/* CARD ALA ALFARI - FOTO KECIL DI DALAM BINGKAI */
+.front-bg{background:#e8e2d2;color:#0a1a4a;position:absolute;inset:0;padding:12px}
+.front-bg .photo-frame{position:absolute;top:88px;left:22px;right:22px;bottom:74px;background:#d8d0b8;overflow:hidden;border:1px solid rgba(0,0,0,.15)}
+.front-bg .photo-frame img{width:100%;height:100%;object-fit:contain;object-position:top center;background:#d8d0b8;transform:scale(0.92)}
+.dev{top:36px;font-size:52px}
 .front-top{position:absolute;top:0;left:0;right:0;display:flex;justify-content:space-between;padding:10px 12px;z-index:3}
 .front-top span{background:#0a1a4a;color:#fff;font-size:10px;font-weight:800;padding:4px 10px;letter-spacing:1px}
 .front-top small{background:#fff;color:#111;font-size:9px;font-weight:700;padding:3px 6px;text-align:right;line-height:1.1}
@@ -70,9 +73,12 @@ footer{padding:30px 0;text-align:center;color:#6b7280;font-size:13px}
 <header class="nav"><div style="width:36px"></div><b>DappakSec<span>.</span></b><div class="nav-btn"><button onclick="toggleSound()" aria-label="Sound"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg></button><button aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button></div></header>
 
 <section class="hero">
-<div class="lanyard">DAFFA ANDHIKA PRAJA</div><div class="ring"></div>
-<div class="card-scene" id="scene"><div class="card" id="idcard" onclick="this.classList.toggle('flipped')">
-<div class="face"><div class="front-bg"><img src="profile.jpg" alt="DAFFA">
+<div class="lanyard">DAFFA ANDHIKA PRAJA</div>
+<div style="width:56px;height:28px;background:#c0c0c0;border:2px solid #666;border-radius:6px;margin:0 auto;display:flex;align-items:center;justify-content:center;position:relative;z-index:5;box-shadow:0 2px 5px rgba(0,0,0,.5)"><div style="width:34px;height:10px;background:#020208;border-radius:10px"></div></div>
+<div style="width:24px;height:24px;border:4px solid #888;border-radius:50%;margin:2px auto 0;background:transparent"></div>
+<div class="card-scene" id="scene"><div class="card" id="idcard">
+<div class="face"><div class="front-bg">
+<div class="photo-frame"><img src="profile.jpg" alt="DAFFA"></div>
 <div class="front-top"><span>JUNIOR</span><small>SMPN 11<br>BANDAR LAMPUNG</small></div>
 <div class="dev">DEVELOPER</div><div class="vert">JUNIOR DEVELOPER</div>
 <div class="name-tag">DAFFA ANDHIKA PRAJA</div>
@@ -119,7 +125,72 @@ footer{padding:30px 0;text-align:center;color:#6b7280;font-size:13px}
 const cv=document.getElementById('stars'),ctx=cv.getContext('2d');let W,H,stars=[];function rs(){W=cv.width=innerWidth;H=cv.height=innerHeight;stars=Array.from({length:120},()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.5+.3,s:Math.random()*.8+.2,o:Math.random()}))}rs();addEventListener('resize',rs);
 function draw(){ctx.clearRect(0,0,W,H);stars.forEach(s=>{s.y+=s.s;if(s.y>H)s.y=0;s.x+=Math.sin(s.y/80)*.2;ctx.beginPath();ctx.arc(s.x,s.y,s.r,0,Math.PI*2);ctx.fillStyle=`rgba(255,255,255,${s.o})`;ctx.fill()});requestAnimationFrame(draw)}draw();
 const words=["React & Three.js","3D Creative Develop","Junior Developer","Seller Digital Product"];let wi=0,ci=0,del=false;function type(){const el=document.getElementById('typing');const w=words[wi];el.textContent=w.slice(0,ci)+(del?"":"|");if(!del){ci++;if(ci>w.length){del=true;setTimeout(type,1200);return}}else{ci--;if(ci==0){del=false;wi=(wi+1)%words.length}}setTimeout(type,del?40:90)}type();
-const scene=document.getElementById('scene'),card=document.getElementById('idcard');scene.addEventListener('mousemove',e=>{if(card.classList.contains('flipped'))return;const r=scene.getBoundingClientRect();let ry=((e.clientX-r.left)/r.width-.5)*24;let rx=-((e.clientY-r.top)/r.height-.5)*18;card.style.transform=`rotateY(${ry}deg) rotateX(${rx}deg)`});scene.addEventListener('mouseleave',()=>{if(!card.classList.contains('flipped'))card.style.transform=''});
+// FIX CARD - BISA DIGESER HP + KLIK KE BARCODE
+const scene=document.getElementById('scene'),card=document.getElementById('idcard');
+let dragging=false,startX=0,startY=0,moved=0,curRY=0,curRX=0,velX=0,velY=0,anim=null;
+
+scene.style.touchAction='none';
+scene.style.cursor='grab';
+
+function setTilt(ry,rx){
+  scene.style.transform=`perspective(900px) rotateY(${ry}deg) rotateX(${rx}deg)`;
+  scene.style.transition='transform .05s linear';
+}
+
+scene.addEventListener('pointerdown',e=>{
+  dragging=true; moved=0; startX=e.clientX; startY=e.clientY;
+  scene.setPointerCapture(e.pointerId);
+  scene.style.cursor='grabbing';
+  if(anim) cancelAnimationFrame(anim);
+});
+
+scene.addEventListener('pointermove',e=>{
+  if(!dragging) return;
+  let dx=e.clientX-startX, dy=e.clientY-startY;
+  moved=Math.max(moved,Math.abs(dx)+Math.abs(dy));
+  let ry=curRY+dx*0.35, rx=curRX-dy*0.3;
+  ry=Math.max(-45,Math.min(45,ry));
+  rx=Math.max(-30,Math.min(30,rx));
+  velX=dx*0.05; velY=dy*0.05;
+  setTilt(ry,rx);
+  // simpan posisi terakhir buat inertia
+  scene.dataset.ry=ry; scene.dataset.rx=rx;
+});
+
+function endDrag(e){
+  if(!dragging) return;
+  dragging=false;
+  scene.style.cursor='grab';
+  let ry=parseFloat(scene.dataset.ry||curRY);
+  let rx=parseFloat(scene.dataset.rx||curRX);
+
+  // Kalo cuma di-KLIK (gak digeser) -> FLIP KE BARCODE
+  if(moved<10){
+    card.classList.toggle('flipped');
+    return;
+  }
+
+  // Kalo DIGESER -> GOYANG SENDIRI PAS DILEPAS (inertia)
+  curRY=ry; curRX=rx;
+  let vX=velX, vY=velY;
+  scene.style.transition='transform .6s cubic-bezier(.2,.8,.2,1)';
+  function bounce(){
+    curRY+=vX; curRX-=vY;
+    vX*=0.92; vY*=0.92;
+    // balik pelan ke 0
+    curRY*=0.92; curRX*=0.92;
+    scene.style.transform=`perspective(900px) rotateY(${curRY}deg) rotateX(${curRX}deg)`;
+    if(Math.abs(vX)>0.1||Math.abs(curRY)>0.5){
+      anim=requestAnimationFrame(bounce);
+    }else{
+      scene.style.transform='';
+      curRY=0; curRX=0;
+    }
+  }
+  anim=requestAnimationFrame(bounce);
+}
+scene.addEventListener('pointerup',endDrag);
+scene.addEventListener('pointercancel',endDrag);
 function toggleSound(){alert('Musik: putar playlist NgodingTime di bawah ya!')}
 function sendWA(e){e.preventDefault();const n=document.getElementById('nama').value,em=document.getElementById('email').value,p=document.getElementById('pesan').value;window.open("https://wa.me/6283879195047?text="+encodeURIComponent("Halo Daffa! Saya "+n+" ("+em+")\nPesan: "+p),"_blank")}
 </script>
