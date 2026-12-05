@@ -171,7 +171,7 @@ footer{padding:30px 0;text-align:center;color:#6b7280;font-size:13px}
 <script>
 const cv=document.getElementById('stars'),ctx=cv.getContext('2d');let W,H,stars=[];function rs(){W=cv.width=innerWidth;H=cv.height=innerHeight;stars=Array.from({length:120},()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.5+.3,s:Math.random()*.8+.2,o:Math.random()}))}rs();addEventListener('resize',rs);
 function draw(){ctx.clearRect(0,0,W,H);stars.forEach(s=>{s.y+=s.s;if(s.y>H)s.y=0;s.x+=Math.sin(s.y/80)*.2;ctx.beginPath();ctx.arc(s.x,s.y,s.r,0,Math.PI*2);ctx.fillStyle=`rgba(255,255,255,${s.o})`;ctx.fill()});requestAnimationFrame(draw)}draw();
-const words=["React & Three.js","3D Creative Developer","Junior Developer","Seller Digital Product","Vibe Coding"];let wi=0,ci=0,del=false;function type(){const el=document.getElementById('typing');const w=words[wi];el.textContent=w.slice(0,ci)+(del?"":"|");if(!del){ci++;if(ci>w.length){del=true;setTimeout(type,1200);return}}else{ci--;if(ci==0){del=false;wi=(wi+1)%words.length}}setTimeout(type,del?40:90)}type();
+const words=["React & Three.js","3D Creative Developer","Junior Developer","Seller Digital Product"];let wi=0,ci=0,del=false;function type(){const el=document.getElementById('typing');const w=words[wi];el.textContent=w.slice(0,ci)+(del?"":"|");if(!del){ci++;if(ci>w.length){del=true;setTimeout(type,1200);return}}else{ci--;if(ci==0){del=false;wi=(wi+1)%words.length}}setTimeout(type,del?40:90)}type();
 // FISIKA LANYARD + CARD - TARIK SEMUA ARAH, TALI MELAR, MENTAL BALIK
 const hang=document.getElementById('hang'), lanyard=document.getElementById('lanyard'), card=document.getElementById('idcard');
 let px=0, py=0, vx=0, vy=0, rot=0, vrot=0;
