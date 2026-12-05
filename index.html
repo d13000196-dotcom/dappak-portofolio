@@ -78,6 +78,31 @@ label{font-size:14px;display:block;margin:14px 0 8px}.inp{display:flex;gap:10px;
 .find a svg{width:36px;height:36px;flex-shrink:0}.find b{font-size:16px}.find small{color:#9ca3af}.find .arrow{margin-left:auto;color:#9ca3af}
 footer{padding:30px 0;text-align:center;color:#6b7280;font-size:13px}
 .barcode{width:90%;height:90px;background:repeating-linear-gradient(90deg,#111 0 2px,transparent 2px 5px,#111 5px 7px,transparent 7px 11px,#111 11px 12px,transparent 12px 16px);border-radius:4px}
+/* === TAMBAHAN PORTFOLIO + KOMENTAR - DIBAWAH INI AJA, ATASNYA GAK DIUBAH === */
+.pf-tabs{display:flex;gap:8px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:16px;padding:6px;margin:0 0 18px}
+.pf-tab{flex:1;background:none;border:0;color:#9ca3af;padding:12px 6px;border-radius:12px;font-weight:700;font-size:14px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px}
+.pf-tab.active{background:#2563eb;color:#fff}
+.pf-card{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:20px;overflow:hidden;margin-bottom:16px}
+.pf-img{height:180px;background:linear-gradient(135deg,#1e3a8a,#7c3aed);display:flex;align-items:center;justify-content:center;font-size:60px}
+.pf-body{padding:18px}
+.pf-body h3{font-size:20px;margin-bottom:8px}.pf-body p{color:#9ca3af;font-size:14px;line-height:1.6}
+.pf-tag{display:inline-block;background:rgba(59,130,246,.2);color:#60a5fa;font-size:11px;font-weight:700;padding:5px 10px;border-radius:999px;margin:10px 6px 0 0}
+.pf-btn{display:inline-flex;gap:6px;align-items:center;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.15);color:#fff;padding:10px 16px;border-radius:12px;margin-top:14px;font-weight:600;font-size:14px;text-decoration:none}
+.tech-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.tech-item{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:16px;padding:18px 8px;text-align:center}
+.tech-item img{width:42px;height:42px;object-fit:contain;margin-bottom:10px}
+.tech-item b{font-size:13px;display:block}
+.komen{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:24px;padding:24px}
+.komen h2{font-size:32px;margin-bottom:6px}.komen>p{color:#9ca3af;font-size:14px;margin-bottom:18px}
+.komen-item{display:flex;gap:12px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);border-radius:16px;padding:14px;margin-bottom:12px}
+.komen-ava-img{width:44px;height:44px;border-radius:50%;object-fit:cover;flex-shrink:0;border:2px solid rgba(255,255,255,.2)}
+.komen-item b{font-size:15px}.komen-item small{color:#60a5fa;font-size:12px;display:block;margin:2px 0 6px}
+.komen-item p{color:#d1d5db;font-size:14px;line-height:1.6}
+.komen-like{background:none;border:1px solid rgba(255,255,255,.15);color:#9ca3af;padding:6px 12px;border-radius:999px;font-size:12px;cursor:pointer;display:inline-flex;align-items:center;gap:6px;margin-top:8px}
+.komen-like.liked{color:#f87171;border-color:#f87171}
+.komen-like.liked svg{fill:#f87171}
+.komen-form{margin-top:18px;border-top:1px solid rgba(255,255,255,.12);padding-top:18px}
+.komen-form .inp{margin-bottom:12px}
 </style>
 </head>
 <body>
@@ -151,6 +176,70 @@ footer{padding:30px 0;text-align:center;color:#6b7280;font-size:13px}
 
 <section class="sec"><div class="music"><h2>A little music.<br><span>A lot of ideas.</span></h2><p style="color:#9ca3af;line-height:1.6;margin-top:12px">Musik yang menemani proses saya mengubah ide menjadi sesuatu yang nyata. Intip playlist yang sedang sering saya putar.</p><a class="pill" href="https://open.spotify.com" target="_blank"><svg viewBox="0 0 24 24" fill="#1DB954"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.52 17.34a.75.75 0 0 1-1.03.25c-2.83-1.73-6.39-2.12-10.58-1.16a.75.75 0 0 1-.34-1.46c4.54-1.04 8.48-.59 11.66 1.34.35.21.46.68.29 1.03zm1.47-3.27a.94.94 0 0 1-1.29.31c-3.24-1.99-8.18-2.57-12.01-1.41a.94.94 0 1 1-.54-1.8c4.32-1.31 9.68-.67 13.35 1.6.44.27.58.85.49 1.3zm.13-3.4C15.24 8.48 8.82 8.26 5.16 9.36a1.13 1.13 0 1 1-.65-2.16c4.14-1.25 11.04-1 15.38 1.66a1.13 1.13 0 0 1-1.16 1.94z"/></svg> Daily Rotation di Spotify <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M7 17L17 7M7 7h10v10"/></svg></a>
 <iframe src="https://open.spotify.com/embed/playlist/37i9dQZF1DX4WYpdgoIcn6" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe><p style="font-size:11px;color:#666;margin-top:8px">Playlist: NgodingTime - Ganti link embed dengan playlist Spotify lu sendiri kalo mau.</p></div></section>
+
+<!-- === PORTFOLIO - BARU, DI BAWAH MUSIC, DI ATAS KOMENTAR === -->
+<section class="sec"><h2 style="text-align:center;font-size:38px">Portfolio</h2>
+<div class="pf-tabs">
+<button class="pf-tab active" onclick="showPf('pf-proj',this)">💻<span>Projects</span></button>
+<button class="pf-tab" onclick="showPf('pf-tech',this)">⚙️<span>Tech Stack</span></button>
+</div>
+<div id="pf-proj">
+<div class="pf-card"><div class="pf-img">🛒</div><div class="pf-body"><h3>DAP ORDER - Situs Web Jualan</h3><p>Website order produk digital otomatis, katalog, checkout via Website.</p><span class="pf-tag">HTML</span><span class="pf-tag">CSS</span><span class="pf-tag">JavaScript</span><br><a class="pf-btn" href="https://daporder-produk.vercel.app">Details →</a></div></div>
+<div class="pf-card"><div class="pf-img">🌐</div><div class="pf-body"><h3>Web Portfolio - DappakDev.</h3><p>Web portfolio pribadi dengan ID Card 3D yang bisa ditarik, mental, dan dibalik ke QR.</p><span class="pf-tag">HTML</span><span class="pf-tag">CSS</span><span class="pf-tag">JavaScript</span><br><a class="pf-btn" href="#">Details →</a></div></div>
+<div class="pf-card"><div class="pf-img">🧊</div><div class="pf-body"><h3>Web Eksperimen 3D</h3><p>Eksperimen website 3D pakai React & Three.js. Animasi dan interaksi yang bikin web hidup.</p><span class="pf-tag">React</span><span class="pf-tag">Three.js</span><br><a class="pf-btn" href="#">Details →</a></div></div>
+<div class="pf-card"><div class="pf-img">📱</div><div class="pf-body"><h3>DAP ORDER - App Jualan</h3><p>Versi aplikasi DAP ORDER buat jualan produk digital dari HP.</p><span class="pf-tag">HTML</span><span class="pf-tag">JavaScript</span><span class="pf-tag">PWA</span><br><a class="pf-btn" href="https://wa.me/6283879195047">Details →</a></div></div>
+</div>
+<div id="pf-tech" style="display:none">
+<div class="tech-grid">
+<div class="tech-item"><img src="https://cdn.simpleicons.org/python/3776AB"><b>Python</b></div>
+<div class="tech-item"><img src="https://cdn.simpleicons.org/typescript/3178C6"><b>TypeScript</b></div>
+<div class="tech-item"><img src="https://cdn.simpleicons.org/php/777BB4"><b>PHP</b></div>
+<div class="tech-item"><img src="https://cdn.simpleicons.org/html5/E34F26"><b>HTML</b></div>
+<div class="tech-item"><img src="https://cdn.simpleicons.org/css3/1572B6"><b>CSS</b></div>
+<div class="tech-item"><img src="https://cdn.simpleicons.org/tailwindcss/06B6D4"><b>Tailwind CSS</b></div>
+<div class="tech-item"><img src="https://cdn.simpleicons.org/javascript/F7DF1E"><b>JavaScript</b></div>
+<div class="tech-item"><img src="https://cdn.simpleicons.org/react/61DAFB"><b>React</b></div>
+<div class="tech-item"><img src="https://cdn.simpleicons.org/nextdotjs/ffffff"><b>Next.js</b></div>
+<div class="tech-item"><img src="https://cdn.simpleicons.org/nodedotjs/339933"><b>Node.js</b></div>
+<div class="tech-item"><img src="https://cdn.simpleicons.org/mysql/4479A1"><b>MySQL</b></div>
+<div class="tech-item"><img src="https://cdn.simpleicons.org/postgresql/4169E1"><b>PostgreSQL</b></div>
+<div class="tech-item"><img src="https://cdn.simpleicons.org/supabase/3ECF8E"><b>Supabase</b></div>
+<div class="tech-item"><img src="https://cdn.simpleicons.org/firebase/FFCA28"><b>Firebase</b></div>
+<div class="tech-item"><img src="https://cdn.simpleicons.org/flutter/02569B"><b>Flutter</b></div>
+<div class="tech-item"><img src="https://cdn.simpleicons.org/vercel/ffffff"><b>Vercel</b></div>
+<div class="tech-item"><img src="https://cdn.simpleicons.org/git/F05032"><b>Git</b></div>
+<div class="tech-item"><img src="https://cdn.simpleicons.org/github/ffffff"><b>GitHub</b></div>
+<div class="tech-item"><img src="https://cdn.simpleicons.org/canva/00C4CC"><b>Canva</b></div>
+<div class="tech-item"><img src="https://cdn.simpleicons.org/figma/F24E1E"><b>Figma</b></div>
+<div class="tech-item"><img src="https://cdn.simpleicons.org/visualstudiocode/007ACC"><b>VS Code</b></div>
+<div class="tech-item"><img src="https://cdn.simpleicons.org/openai/ffffff"><b>ChatGPT</b></div>
+</div>
+</div>
+</section>
+
+<!-- === KOMENTAR - BARU, DI BAWAH PORTFOLIO, DI ATAS HUBUNGI === -->
+<section class="sec"><div class="komen">
+<h2><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#60a5fa" stroke-width="2" style="vertical-align:-4px"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg> Komentar <span id="komenCount" style="font-size:14px;color:#60a5fa;background:rgba(59,130,246,.15);padding:4px 10px;border-radius:999px">2</span></h2>
+<p>Tinggalin jejak, saran, atau sekedar say hi di sini ya!</p>
+<div id="komenList">
+<div class="komen-item"><img class="komen-ava-img" src="https://i.pravatar.cc/80?img=12"><div style="flex:1"><b>Alfari <span style="color:#60a5fa;font-size:11px;background:rgba(59,130,246,.15);padding:2px 8px;border-radius:999px">Teman</span></b><small>Baru saja</small><p>Kece banget web nya bro! ID Card nya bisa ditarik-tarik, keren 🔥</p><button class="komen-like" onclick="likeKomen(this)"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg> <span>0</span> Suka</button></div></div>
+<div class="komen-item"><img class="komen-ava-img" src="profile.jpg"><div style="flex:1"><b>Daffa <span style="color:#a78bfa;font-size:11px;background:rgba(167,139,250,.15);padding:2px 8px;border-radius:999px">Owner</span></b><small>Baru saja</small><p>Makasih udah mampir! Jangan lupa order di DAP ORDER ya 😁</p><button class="komen-like" onclick="likeKomen(this)"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg> <span>5</span> Suka</button></div></div>
+</div>
+<div class="komen-form">
+<div style="display:flex;gap:12px;align-items:flex-start">
+<label for="komenFoto" style="margin:0;cursor:pointer;flex-shrink:0;text-align:center">
+<img id="komenPreview" src="https://cdn-icons-png.flaticon.com/512/149/149071.png" style="width:48px;height:48px;border-radius:50%;object-fit:cover;border:2px solid #3b82f6">
+<div style="font-size:10px;color:#60a5fa;margin-top:4px">📷 Ganti Foto</div>
+</label>
+<input type="file" id="komenFoto" accept="image/*" style="display:none" onchange="previewFoto(event)">
+<div style="flex:1">
+<div class="inp" style="margin-bottom:10px"><input id="komenNama" placeholder="Nama kamu..."></div>
+<div class="inp"><textarea id="komenIsi" placeholder="Tulis komentar kamu..." style="height:80px"></textarea></div>
+</div>
+</div>
+<button class="btn" onclick="kirimKomen()"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/></svg> Kirim Komentar</button>
+</div>
+</div></section>
 
 <section class="sec"><div class="contact"><h2>Hubungi</h2><p>Ada yang mau didiskusikan? Langsung kirim pesan aja ya...</p>
 <form onsubmit="sendWA(event)"><label>Nama</label><div class="inp"><svg viewBox="0 0 24 24" fill="none" stroke="#60a5fa" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><input id="nama" placeholder="Nama Anda" required></div><label>Email</label><div class="inp"><svg viewBox="0 0 24 24" fill="none" stroke="#60a5fa" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 6l-10 7L2 6"/></svg><input id="email" type="email" placeholder="Email Anda" required></div><label>Pesan</label><div class="inp"><svg viewBox="0 0 24 24" fill="none" stroke="#60a5fa" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><textarea id="pesan" placeholder="Pesan Anda" required></textarea></div><button class="btn"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/></svg> Kirim Pesan</button></form>
@@ -226,5 +315,22 @@ hang.addEventListener('pointercancel',endDrag);
 setTimeout(()=>{ vrot=1.2; physics(); },600);
 function toggleSound(){alert('Musik: putar playlist NgodingTime di bawah ya!')}
 function sendWA(e){e.preventDefault();const n=document.getElementById('nama').value,em=document.getElementById('email').value,p=document.getElementById('pesan').value;window.open("https://wa.me/6283879195047?text="+encodeURIComponent("Halo Daffa! Saya "+n+" ("+em+")\nPesan: "+p),"_blank")}
+/* === JS TAMBAHAN PORTFOLIO + KOMENTAR - DIBAWAH INI AJA === */
+function showPf(id,btn){document.getElementById('pf-proj').style.display=id=='pf-proj'?'block':'none';document.getElementById('pf-tech').style.display=id=='pf-tech'?'block':'none';document.querySelectorAll('.pf-tab').forEach(b=>b.classList.remove('active'));btn.classList.add('active')}
+let fotoKomen='https://cdn-icons-png.flaticon.com/512/149/149071.png';
+function previewFoto(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=function(ev){fotoKomen=ev.target.result;document.getElementById('komenPreview').src=fotoKomen};r.readAsDataURL(f)}
+function likeKomen(btn){let s=btn.querySelector('span');let n=parseInt(s.textContent);if(btn.classList.contains('liked')){btn.classList.remove('liked');s.textContent=n-1}else{btn.classList.add('liked');s.textContent=n+1}}
+function kirimKomen(){
+let n=document.getElementById('komenNama').value.trim();
+let isi=document.getElementById('komenIsi').value.trim();
+if(!n||!isi){alert('Isi nama + komentar dulu ya!');return}
+let div=document.createElement('div');
+div.className='komen-item';
+div.innerHTML='<img class="komen-ava-img" src="'+fotoKomen+'"><div style="flex:1"><b>'+n+' <span style="color:#60a5fa;font-size:11px;background:rgba(59,130,246,.15);padding:2px 8px;border-radius:999px">Pengunjung</span></b><small>Baru saja</small><p>'+isi+'</p><button class="komen-like" onclick="likeKomen(this)"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg> <span>0</span> Suka</button></div>';
+document.getElementById('komenList').prepend(div);
+document.getElementById('komenNama').value='';
+document.getElementById('komenIsi').value='';
+document.getElementById('komenCount').textContent=document.querySelectorAll('.komen-item').length;
+}
 </script>
 </body></html>
