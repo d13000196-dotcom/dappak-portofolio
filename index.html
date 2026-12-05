@@ -108,6 +108,240 @@ footer{padding:30px 0;text-align:center;color:#6b7280;font-size:13px}
 html{scroll-behavior:smooth}
 .reveal{opacity:0;transform:translateY(24px);transition:opacity .5s ease-out,transform .5s ease-out}
 .reveal.visible{opacity:1;transform:translateY(0)}
+
+/* =====================================
+   DAPPAK ID CARD - DESIGN REFINEMENT
+   KHUSUS BAGIAN CARD
+===================================== */
+
+.hang-stage {
+  width: 300px;
+}
+
+.lanyard {
+  width: 27px;
+  height: 145px;
+  background: linear-gradient(
+    90deg,
+    #080b15,
+    #252b3a 45%,
+    #080b15
+  );
+  border: 1px solid #343b4b;
+  box-shadow: 2px 3px 8px rgba(0,0,0,.5);
+}
+
+.lanyard span {
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  text-shadow: 0 1px 3px #000;
+}
+
+.clip {
+  width: 54px;
+  height: 28px;
+  background: linear-gradient(
+    180deg,
+    #f1f1f1,
+    #9299a5,
+    #555d6b
+  );
+  border: 2px solid #626b78;
+  border-radius: 5px;
+  box-shadow:
+    0 3px 7px rgba(0,0,0,.6),
+    inset 0 1px 2px rgba(255,255,255,.7);
+}
+
+.hook {
+  width: 23px;
+  height: 27px;
+  border: 4px solid #b8bec9;
+  box-shadow: 0 2px 5px #000;
+}
+
+.card-scene {
+  width: 280px;
+  height: 410px;
+  margin: 2px auto 0;
+  perspective: 1600px;
+}
+
+.card {
+  border-radius: 13px;
+  transform-style: preserve-3d;
+  transition: transform .9s cubic-bezier(.2,.8,.2,1);
+}
+
+.face {
+  border: 5px solid #101827;
+  border-radius: 13px;
+  overflow: hidden;
+  box-shadow:
+    0 22px 45px rgba(0,0,0,.65),
+    0 5px 12px rgba(0,0,0,.45),
+    inset 0 0 0 1px rgba(255,255,255,.15);
+}
+
+.front-bg,
+.back-bg {
+  background-color: #e8e2d2;
+  background-image:
+    linear-gradient(
+      135deg,
+      rgba(255,255,255,.25),
+      transparent 45%,
+      rgba(10,26,74,.07)
+    );
+  color: #0a1a4a;
+  padding: 11px;
+}
+
+.hole {
+  width: 48px;
+  height: 12px;
+  background: #080d18;
+  box-shadow: inset 0 2px 4px rgba(0,0,0,.8);
+}
+
+.top-row,
+.back-top {
+  margin-top: 9px;
+  align-items: center;
+}
+
+.box-junior {
+  background: #0a1a4a;
+  border: 1px solid rgba(255,255,255,.2);
+  font-size: 12px;
+  letter-spacing: 1.5px;
+  height: 31px;
+  padding: 6px 12px;
+  box-shadow: 0 2px 5px rgba(0,0,0,.2);
+}
+
+.box-school {
+  background: #fdfcf7;
+  border: 1px solid #c7c3b9;
+  box-shadow: 0 2px 5px rgba(0,0,0,.15);
+  padding: 5px 7px;
+  min-width: 95px;
+}
+
+.box-school b {
+  font-size: 11px;
+  letter-spacing: .3px;
+}
+
+.box-school span {
+  font-size: 8px;
+}
+
+.dev {
+  font-size: 43px;
+  letter-spacing: -1.8px;
+  font-weight: 800;
+  margin: 10px 0 9px;
+  color: #0a1a4a;
+  text-shadow: 1px 1px 0 rgba(10,26,74,.12);
+}
+
+.photo-frame {
+  height: 225px;
+  background: #172c4b;
+  border: 2px solid rgba(10,26,74,.25);
+  box-shadow: 0 3px 9px rgba(0,0,0,.25);
+}
+
+.photo-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+}
+
+.vert-in {
+  right: 5px;
+  top: 8px;
+  bottom: 8px;
+  background: rgba(248,247,239,.95);
+  color: #0a1a4a;
+  font-size: 10px;
+  letter-spacing: 1.2px;
+}
+
+.name-tag {
+  left: 7px;
+  bottom: 8px;
+  font-size: 10px;
+  padding: 6px 8px;
+  background: #fdfcf7;
+  color: #101827;
+  border: 1px solid #c9c6bd;
+  box-shadow: 0 2px 6px rgba(0,0,0,.3);
+}
+
+.port {
+  background: linear-gradient(
+    90deg,
+    #07152f,
+    #102b55,
+    #07152f
+  );
+  border-top: 2px solid rgba(255,255,255,.2);
+  padding: 11px 12px;
+  min-height: 49px;
+}
+
+.port b {
+  font-size: 19px;
+  letter-spacing: .5px;
+}
+
+.port small {
+  font-size: 9px;
+  letter-spacing: .3px;
+}
+
+.scan-box {
+  background: #101d36;
+  border: 1px solid rgba(255,255,255,.2);
+  box-shadow: 0 3px 7px rgba(0,0,0,.25);
+}
+
+.qr-box {
+  background: #0a1a4a;
+  border: 2px solid rgba(255,255,255,.18);
+  box-shadow: 0 5px 12px rgba(0,0,0,.2);
+}
+
+.qr {
+  display: block;
+  object-fit: contain;
+  margin: 10px auto 0;
+}
+
+.back-name {
+  background: linear-gradient(90deg,#07152f,#16345d,#07152f);
+  border: 1px solid rgba(255,255,255,.2);
+  box-shadow: 0 3px 8px rgba(0,0,0,.25);
+}
+
+@media(max-width:360px) {
+  .card-scene {
+    width: 260px;
+    height: 395px;
+  }
+
+  .dev {
+    font-size: 39px;
+  }
+
+  .photo-frame {
+    height: 215px;
+  }
+}
+  
 </style>
 </head>
 <body>
