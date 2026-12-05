@@ -22,20 +22,41 @@
 .card.flipped{transform:rotateY(180deg)}
 .face{position:absolute;inset:0;border-radius:18px;overflow:hidden;backface-visibility:hidden;border:3px solid #111;box-shadow:0 25px 60px rgba(0,0,0,.7)}
 .face.back{transform:rotateY(180deg);background:#f5f0e6;color:#111;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:20px}
-/* CARD ALA ALFARI - FOTO KECIL DI DALAM BINGKAI */
+/* === CARD GANTUNG ALA ALFARI === */
+.hang-wrap{position:relative;width:300px;margin:0 auto;text-align:center}
+.lanyard{width:26px;height:135px;margin:0 auto;background:#111;color:#fff;font-size:11px;writing-mode:vertical-rl;display:flex;align-items:center;justify-content:center;letter-spacing:2px;font-weight:700;border-radius:3px;position:relative;z-index:3}
+.clip{width:52px;height:26px;background:linear-gradient(180deg,#ddd,#999);border:2px solid #555;border-radius:5px;margin:0 auto;position:relative;z-index:4;box-shadow:0 2px 6px rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center}
+.clip:after{content:"";width:32px;height:9px;background:#020208;border-radius:10px}
+.hook{width:22px;height:26px;border:4px solid #aaa;border-radius:50%;margin:-4px auto 0;position:relative;z-index:2}
+.hang{transform-origin:top center;will-change:transform}
+.card-scene{width:300px;height:430px;margin:2px auto 0;perspective:1400px}
+.card{width:100%;height:100%;position:relative;transform-style:preserve-3d;transition:transform .9s cubic-bezier(.2,.8,.2,1)}
+.card.flipped{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;border-radius:14px;overflow:hidden;backface-visibility:hidden;border:3px solid #111;box-shadow:0 20px 50px rgba(0,0,0,.6)}
+.face.back{transform:rotateY(180deg);background:#f5f0e6;color:#111;padding:16px}
 .front-bg{background:#e8e2d2;color:#0a1a4a;position:absolute;inset:0;padding:12px}
-.front-bg .photo-frame{position:absolute;top:88px;left:22px;right:22px;bottom:74px;background:#d8d0b8;overflow:hidden;border:1px solid rgba(0,0,0,.15)}
-.front-bg .photo-frame img{width:100%;height:100%;object-fit:contain;object-position:top center;background:#d8d0b8;transform:scale(0.92)}
-.dev{top:36px;font-size:52px}
-.front-top{position:absolute;top:0;left:0;right:0;display:flex;justify-content:space-between;padding:10px 12px;z-index:3}
+/* LOBANG PUNCH KAYAK ALFARI */
+.hole{width:46px;height:12px;background:#020208;border-radius:10px;margin:0 auto;position:relative;z-index:5}
+.front-top{position:absolute;top:20px;left:12px;right:12px;display:flex;justify-content:space-between;z-index:3}
 .front-top span{background:#0a1a4a;color:#fff;font-size:10px;font-weight:800;padding:4px 10px;letter-spacing:1px}
 .front-top small{background:#fff;color:#111;font-size:9px;font-weight:700;padding:3px 6px;text-align:right;line-height:1.1}
-.dev{position:absolute;top:38px;left:0;right:0;text-align:center;font-family:'Space Grotesk';font-size:56px;font-weight:800;letter-spacing:-2px;color:#0a1a4a;line-height:.9;z-index:2;text-shadow:2px 2px 0 #fff}
-.name-tag{position:absolute;bottom:72px;left:16px;background:#fff;color:#111;font-weight:800;font-size:14px;padding:6px 10px;z-index:3;transform:rotate(-1deg)}
-.vert{position:absolute;right:8px;top:180px;writing-mode:vertical-rl;font-weight:800;font-size:22px;letter-spacing:2px;z-index:2}
-.port{position:absolute;bottom:0;left:0;right:0;background:#0a1a4a;color:#fff;display:flex;justify-content:space-between;align-items:center;padding:12px 14px;z-index:3}
-.port b{font-size:22px}.port small{font-size:10px;opacity:.8}
-.hint{font-size:12px;color:#888;margin-top:10px;display:flex;align-items:center;justify-content:center;gap:6px}
+.dev{position:absolute;top:40px;left:0;right:0;text-align:center;font-family:'Space Grotesk';font-size:50px;font-weight:800;letter-spacing:-2px;color:#0a1a4a;line-height:.9;z-index:1;opacity:.95}
+.photo-frame{position:absolute;top:88px;left:20px;right:20px;bottom:68px;background:linear-gradient(180deg,#1e4a7a,#3a7ab5);overflow:hidden;border:1px solid rgba(0,0,0,.2)}
+.photo-frame img{width:100%;height:100%;object-fit:cover;object-position:top center;transform:scale(1.05)}
+.vert{position:absolute;right:6px;top:170px;writing-mode:vertical-rl;font-weight:800;font-size:20px;letter-spacing:1px;z-index:4;color:#0a1a4a}
+.name-tag{position:absolute;bottom:72px;left:16px;background:#fff;color:#111;font-weight:800;font-size:13px;padding:5px 9px;z-index:5;transform:rotate(-1deg)}
+.port{position:absolute;bottom:0;left:0;right:0;background:#0a1a4a;color:#fff;display:flex;justify-content:space-between;align-items:center;padding:12px 14px;z-index:4}
+.port b{font-size:20px}.port small{font-size:10px;opacity:.8;text-align:right}
+/* BELAKANG */
+.back-top{display:flex;justify-content:space-between;align-items:flex-start}
+.back-top span{background:#111;color:#fff;font-size:11px;font-weight:800;padding:4px 8px;transform:rotate(-4deg)}
+.back-top small{font-size:9px;font-weight:700;text-align:right}
+.back h3{font-size:20px;line-height:1.1;margin:14px 0 10px}
+.back .qr{width:170px;height:170px;background:#fff;padding:8px;border:2px solid #111;display:block;margin:0 auto}
+.back-name{background:#0a1a4a;color:#fff;padding:8px;margin-top:12px;text-align:center}
+.back-name b{font-size:13px;display:block}.back-name small{font-size:10px}
+.back-vert{position:absolute;right:8px;top:120px;writing-mode:vertical-rl;font-weight:800;font-size:16px}
+.hint{font-size:12px;color:#888;margin-top:10px}
 h1{font-family:'Space Grotesk';font-size:54px;line-height:1.05;margin:28px 0 6px}h1 span{background:linear-gradient(90deg,#3b82f6,#60a5fa);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
 .type{color:#60a5fa;font-size:20px;font-weight:600;height:28px}
 .bio{color:#9ca3af;line-height:1.8;max-width:640px;margin:18px auto;font-size:15px}
@@ -73,20 +94,40 @@ footer{padding:30px 0;text-align:center;color:#6b7280;font-size:13px}
 <header class="nav"><div style="width:36px"></div><b>DappakSec<span>.</span></b><div class="nav-btn"><button onclick="toggleSound()" aria-label="Sound"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg></button><button aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button></div></header>
 
 <section class="hero">
-<div class="lanyard">DAFFA ANDHIKA PRAJA</div>
-<div style="width:56px;height:28px;background:#c0c0c0;border:2px solid #666;border-radius:6px;margin:0 auto;display:flex;align-items:center;justify-content:center;position:relative;z-index:5;box-shadow:0 2px 5px rgba(0,0,0,.5)"><div style="width:34px;height:10px;background:#020208;border-radius:10px"></div></div>
-<div style="width:24px;height:24px;border:4px solid #888;border-radius:50%;margin:2px auto 0;background:transparent"></div>
-<div class="card-scene" id="scene"><div class="card" id="idcard">
-<div class="face"><div class="front-bg">
-<div class="photo-frame"><img src="profile.jpg" alt="DAFFA"></div>
-<div class="front-top"><span>JUNIOR</span><small>SMPN 11<br>BANDAR LAMPUNG</small></div>
-<div class="dev">DEVELOPER</div><div class="vert">JUNIOR DEVELOPER</div>
-<div class="name-tag">DAFFA ANDHIKA PRAJA</div>
-<div class="port"><b>PORTFOLIO</b><small>Don't repeat<br>yourself</small></div></div></div>
-<div class="face back"><h3>DAFFA ANDHIKA PRAJA</h3><p style="font-size:12px;color:#666">Scan for portfolio</p><div class="barcode"></div><b style="letter-spacing:4px">DAPPAKSEC</b><p style="font-size:12px">IG: @dappaksec1337 | WA: 6283879195047</p><small>Klik lagi untuk balik</small></div>
-</div></div>
-<p class="hint"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#888" stroke-width="2"><path d="M9 11V6a2 2 0 1 1 4 0v5m0-2a2 2 0 1 1 4 0v2a2 2 0 1 1 4 0v4a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2z"/></svg> Klik Card untuk balik ke Barcode | Geser untuk goyang</p>
-<h1><span>Welcome to</span><br>My Portfolio</h1>
+<div class="hang-wrap">
+  <div class="lanyard">ALFARI STYLE - GANTI NAMA LU</div>
+  <div class="clip"></div>
+  <div class="hook"></div>
+  <div class="hang" id="hang">
+    <div class="card-scene" id="scene">
+      <div class="card" id="idcard">
+        <!-- DEPAN -->
+        <div class="face front">
+          <div class="front-bg">
+            <div class="hole"></div>
+            <div class="front-top"><span>JUNIOR</span><small>SMPN 11<br>BANDAR LAMPUNG</small></div>
+            <div class="dev">DEVELOPER</div>
+            <div class="photo-frame">
+              <img src="profile.jpg" alt="DAFFA">
+            </div>
+            <div class="vert">JUNIOR DEVELOPER</div>
+            <div class="name-tag">DAFFA ANDHIKA PRAJA</div>
+            <div class="port"><b>PORTFOLIO</b><small>Don't repeat<br>yourself</small></div>
+          </div>
+        </div>
+        <!-- BELAKANG - QR ALA ALFARI -->
+        <div class="face back">
+          <div class="back-top"><span>SCAN HERE</span><small>SMPN 11<br>BANDAR LAMPUNG</small></div>
+          <h3>CONNECT OUR<br>SOSMED</h3>
+          <img class="qr" src="https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=https://wa.me/6283879195047" alt="QR">
+          <div class="back-name"><b>DAFFA ANDHIKA PRAJA</b><small>Junior Developer</small></div>
+          <div class="back-vert">JUNIOR DEVELOPER</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<p class="hint">Klik Card untuk balik ke QR | Tarik &amp; Lepas biar ayunan</p><h1><span>Welcome to</span><br>My Portfolio</h1>
 <div class="type" id="typing"></div>
 <p class="bio">Aku suka ngulik hal baru, bereksperimen dengan kode, dan melihat ide random berubah jadi sesuatu yang nyata. Dunia web punya banyak hal menarik buat dieksplorasi, mulai dari visual, animasi, sampai interaksi yang bikin pengalaman digital terasa lebih hidup.</p>
 </section>
@@ -125,70 +166,48 @@ footer{padding:30px 0;text-align:center;color:#6b7280;font-size:13px}
 const cv=document.getElementById('stars'),ctx=cv.getContext('2d');let W,H,stars=[];function rs(){W=cv.width=innerWidth;H=cv.height=innerHeight;stars=Array.from({length:120},()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.5+.3,s:Math.random()*.8+.2,o:Math.random()}))}rs();addEventListener('resize',rs);
 function draw(){ctx.clearRect(0,0,W,H);stars.forEach(s=>{s.y+=s.s;if(s.y>H)s.y=0;s.x+=Math.sin(s.y/80)*.2;ctx.beginPath();ctx.arc(s.x,s.y,s.r,0,Math.PI*2);ctx.fillStyle=`rgba(255,255,255,${s.o})`;ctx.fill()});requestAnimationFrame(draw)}draw();
 const words=["React & Three.js","3D Creative Develop","Junior Developer","Seller Digital Product"];let wi=0,ci=0,del=false;function type(){const el=document.getElementById('typing');const w=words[wi];el.textContent=w.slice(0,ci)+(del?"":"|");if(!del){ci++;if(ci>w.length){del=true;setTimeout(type,1200);return}}else{ci--;if(ci==0){del=false;wi=(wi+1)%words.length}}setTimeout(type,del?40:90)}type();
-// FIX CARD - BISA DIGESER HP + KLIK KE BARCODE
-const scene=document.getElementById('scene'),card=document.getElementById('idcard');
-let dragging=false,startX=0,startY=0,moved=0,curRY=0,curRX=0,velX=0,velY=0,anim=null;
-
-scene.style.touchAction='none';
-scene.style.cursor='grab';
-
-function setTilt(ry,rx){
-  scene.style.transform=`perspective(900px) rotateY(${ry}deg) rotateX(${rx}deg)`;
-  scene.style.transition='transform .05s linear';
+// FISIKA BANDUL ALA ALFARI - AYUNAN DARI ATAS
+const hang=document.getElementById('hang'),card=document.getElementById('idcard');
+let angle=0,vel=0,dragging=false,startX=0,moved=0,lastX=0,lastT=0;
+let raf=null;
+function render(){ hang.style.transform=`rotate(${angle}deg)`; }
+function loop(){
+  if(!dragging){
+    // gravitasi bandul: makin jauh dari 0 makin ketarik balik
+    let acc = -0.0018*angle - 0.012*vel;
+    vel+=acc; angle+=vel;
+    if(Math.abs(angle)<0.05 && Math.abs(vel)<0.05){ angle=0; vel=0; render(); return; }
+    render();
+  }
+  raf=requestAnimationFrame(loop);
 }
-
-scene.addEventListener('pointerdown',e=>{
-  dragging=true; moved=0; startX=e.clientX; startY=e.clientY;
-  scene.setPointerCapture(e.pointerId);
-  scene.style.cursor='grabbing';
-  if(anim) cancelAnimationFrame(anim);
+loop();
+hang.addEventListener('pointerdown',e=>{
+  dragging=true; moved=0; startX=e.clientX; lastX=e.clientX; lastT=Date.now();
+  hang.setPointerCapture(e.pointerId);
 });
-
-scene.addEventListener('pointermove',e=>{
+hang.addEventListener('pointermove',e=>{
   if(!dragging) return;
-  let dx=e.clientX-startX, dy=e.clientY-startY;
-  moved=Math.max(moved,Math.abs(dx)+Math.abs(dy));
-  let ry=curRY+dx*0.35, rx=curRX-dy*0.3;
-  ry=Math.max(-45,Math.min(45,ry));
-  rx=Math.max(-30,Math.min(30,rx));
-  velX=dx*0.05; velY=dy*0.05;
-  setTilt(ry,rx);
-  // simpan posisi terakhir buat inertia
-  scene.dataset.ry=ry; scene.dataset.rx=rx;
+  let dx=e.clientX-lastX;
+  moved+=Math.abs(dx);
+  let now=Date.now(), dt=Math.max(1,now-lastT);
+  vel = (dx/dt)*0.6; // kecepatan lemparan
+  angle = Math.max(-55, Math.min(55, angle + dx*0.35));
+  lastX=e.clientX; lastT=now;
+  render();
 });
-
-function endDrag(e){
+function endDrag(){
   if(!dragging) return;
   dragging=false;
-  scene.style.cursor='grab';
-  let ry=parseFloat(scene.dataset.ry||curRY);
-  let rx=parseFloat(scene.dataset.rx||curRX);
-
-  // Kalo cuma di-KLIK (gak digeser) -> FLIP KE BARCODE
-  if(moved<10){
-    card.classList.toggle('flipped');
-    return;
-  }
-
-  // Kalo DIGESER -> GOYANG SENDIRI PAS DILEPAS (inertia)
-  curRY=ry; curRX=rx;
-  let vX=velX, vY=velY;
-  scene.style.transition='transform .6s cubic-bezier(.2,.8,.2,1)';
-  function bounce(){
-    curRY+=vX; curRX-=vY;
-    vX*=0.92; vY*=0.92;
-    // balik pelan ke 0
-    curRY*=0.92; curRX*=0.92;
-    scene.style.transform=`perspective(900px) rotateY(${curRY}deg) rotateX(${curRX}deg)`;
-    if(Math.abs(vX)>0.1||Math.abs(curRY)>0.5){
-      anim=requestAnimationFrame(bounce);
-    }else{
-      scene.style.transform='';
-      curRY=0; curRX=0;
-    }
-  }
-  anim=requestAnimationFrame(bounce);
+  // KLIK DOANG (gak digeser) = FLIP KE QR
+  if(moved<8){ card.classList.toggle('flipped'); vel=0; return; }
+  // DIGESER + DILEPAS = AYUNAN TERUS SAMPE BERHENTI SENDIRI
+  vel = Math.max(-2.5, Math.min(2.5, vel*1.8));
 }
+hang.addEventListener('pointerup',endDrag);
+hang.addEventListener('pointercancel',endDrag);
+// goyang awal biar hidup
+setTimeout(()=>{ vel=1.2; },600);
 scene.addEventListener('pointerup',endDrag);
 scene.addEventListener('pointercancel',endDrag);
 function toggleSound(){alert('Musik: putar playlist NgodingTime di bawah ya!')}
