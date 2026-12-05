@@ -15,13 +15,6 @@
 .nav-btn{display:flex;gap:10px}.nav-btn button{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);color:#fff;width:36px;height:36px;border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center}
 .nav-btn svg{width:18px;height:18px}
 .hero{padding:110px 0 40px;text-align:center}
-.lanyard{width:28px;height:110px;margin:0 auto;background:linear-gradient(90deg,#111,#333,#111);color:#fff;font-size:11px;writing-mode:vertical-rl;display:flex;align-items:center;justify-content:center;letter-spacing:2px;font-weight:700;border-radius:4px}
-.ring{width:34px;height:34px;border:4px solid #aaa;border-radius:50%;margin:2px auto 0}
-.card-scene{width:min(320px,85vw);height:450px;margin:6px auto 0;perspective:1200px;cursor:grab}
-.card{width:100%;height:100%;position:relative;transform-style:preserve-3d;transition:transform .8s cubic-bezier(.2,.8,.2,1)}
-.card.flipped{transform:rotateY(180deg)}
-.face{position:absolute;inset:0;border-radius:18px;overflow:hidden;backface-visibility:hidden;border:3px solid #111;box-shadow:0 25px 60px rgba(0,0,0,.7)}
-.face.back{transform:rotateY(180deg);background:#f5f0e6;color:#111;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:20px}
 .hang-stage{width:300px;margin:0 auto;text-align:center;animation:dropIn 1.2s cubic-bezier(.2,.8,.2,1) both}
 @keyframes dropIn{0%{transform:translateY(-420px) rotate(-8deg);opacity:0}60%{transform:translateY(20px) rotate(3deg);opacity:1}80%{transform:translateY(-8px) rotate(-2deg)}100%{transform:translateY(0) rotate(0)}}
 .lanyard{width:28px;height:135px;margin:0 auto;background:#111;color:#fff;display:flex;align-items:center;justify-content:center;border-radius:3px;transform-origin:top center;transition:transform .1s}
@@ -93,7 +86,6 @@ footer{padding:30px 0;text-align:center;color:#6b7280;font-size:13px}
 <div class="blob" style="width:260px;height:260px;background:#7c3aed;top:60%;right:-80px"></div>
 <div class="wrap">
 <header class="nav"><div style="width:36px"></div><b>DappakSec<span>.</span></b><div class="nav-btn"><button onclick="toggleSound()" aria-label="Sound"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg></button><button aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button></div></header>
-
 <section class="hero">
 <div class="hang-stage">
   <div class="lanyard" id="lanyard"><span>DAFFA ANDHIKA P</span></div>
@@ -137,62 +129,52 @@ footer{padding:30px 0;text-align:center;color:#6b7280;font-size:13px}
 <p class="hint">Tarik ke segala arah, lepas biar mental | Klik untuk balik ke QR</p>
 <p class="bio">Aku suka ngulik hal baru, bereksperimen dengan kode, dan melihat ide random berubah jadi sesuatu yang nyata. Dunia web punya banyak hal menarik buat dieksplorasi, mulai dari visual, animasi, sampai interaksi yang bikin pengalaman digital terasa lebih hidup. Setiap project punya cerita dan prosesnya sendiri :D, dan itu yang bikin semuanya seru buat dijalanin.</p>
 </section>
-
 <section class="sec"><h2 style="text-align:center"><span style="color:#3b82f6">Hi, I'm</span><br>DAFFA ANDHIKA PRAJA</h2>
 <div style="text-align:center"><img src="profile.jpg" style="width:280px;height:360px;object-fit:cover;object-position:top;border-radius:20px"></div>
 <p class="bio" style="text-align:center">Saya adalah <b style="color:#fff">Junior Developer</b> yang suka menggabungkan kode, desain, dan kreativitas untuk menciptakan sesuatu yang menarik. Mulai dari website interaktif sampai eksperimen 3D yang kadang berawal dari ide random. Dengan React, Three.js, dan teknologi web modern, saya mengubah ide menjadi pengalaman digital yang intuitif, responsif, dan berdampak. Saya juga Seller Digital Product via DAP ORDER.</p>
 </section>
-
 <section class="sec"><h2>Education</h2>
 <div class="edu"><div class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M3 9l9-6 9 6v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V9z"/><path d="M9 22V12h6v10"/><path d="M12 6v3"/></svg></div><div><b>SMPN 11 Bandar Lampung</b><p>Sekolah Menengah Pertama</p><i>2025 - Sekarang</i></div></div>
 <h2 style="margin-top:26px">Stats</h2>
 <div class="stat"><div><div style="background:#1f2937;width:42px;height:42px;border-radius:10px;display:flex;align-items:center;justify-content:center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#60a5fa" stroke-width="2"><path d="M16 18l6-6-6-6M8 6l-6 6 6 6"/></svg></div><br><b>PROJECTS</b><br><small>Karya yang dibuat</small></div><span>3</span></div>
 </section>
-
 <section class="sec"><h2>Project</h2>
-<div class="proj"><div class="picon"><svg viewBox="0 0 24 24" fill="none" stroke="#60a5fa" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.7 13.4a2 2 0 0 0 2 1.6h9.7a2 2 0 0 0 2-1.6L23 6H6"/></svg></div><h3>DAP ORDER - Web Jualan</h3><p>Website order produk digital otomatis, katalog, checkout via WhatsApp.</p><a href="https://wa.me/6283879195047">Order Sekarang <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#60a5fa" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a></div>
-<div class="proj"><div class="picon"><svg viewBox="0 0 24 24" fill="none" stroke="#a78bfa" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><path d="M3.3 7l8.7 5 8.7-5"/><path d="M12 22V12"/></svg></div><h3>Web Eksperimen 3D</h3><p>Eksperimen website 3D pakai React &amp; Three.js. Animasi dan interaksi yang bikin web hidup.</p><a href="#">Lihat Detail <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#60a5fa" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a></div>
-<div class="proj"><div class="picon"><svg viewBox="0 0 24 24" fill="none" stroke="#34d399" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/></svg></div><h3>DAP ORDER - App Jualan</h3><p>Versi aplikasi DAP ORDER buat jualan produk digital dari HP.</p><a href="https://wa.me/6283879195047">Coba App <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#60a5fa" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a></div>
+<div class="proj"><div class="picon"><svg viewBox="0 0 24 24" fill="none" stroke="#60a5fa" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.7 13.4a2 2 0 0 0 2 1.6h9.7a2 2 0 0 0 2-1.6L23 6H6"/></svg></div><h3>DAP ORDER - Web Jualan</h3><p>Website order produk digital otomatis, katalog, checkout via WhatsApp.</p><a href="https://wa.me/6283879195047">Order Sekarang</a></div>
+<div class="proj"><div class="picon"><svg viewBox="0 0 24 24" fill="none" stroke="#a78bfa" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><path d="M3.3 7l8.7 5 8.7-5"/><path d="M12 22V12"/></svg></div><h3>Web Eksperimen 3D</h3><p>Eksperimen website 3D pakai React &amp; Three.js. Animasi dan interaksi yang bikin web hidup.</p><a href="#">Lihat Detail</a></div>
+<div class="proj"><div class="picon"><svg viewBox="0 0 24 24" fill="none" stroke="#34d399" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/></svg></div><h3>DAP ORDER - App Jualan</h3><p>Versi aplikasi DAP ORDER buat jualan produk digital dari HP.</p><a href="https://wa.me/6283879195047">Coba App</a></div>
 </section>
-
-<section class="sec"><div class="music"><h2>A little music.<br><span>A lot of ideas.</span></h2><p style="color:#9ca3af;line-height:1.6;margin-top:12px">Musik yang menemani proses saya mengubah ide menjadi sesuatu yang nyata. Intip playlist yang sedang sering saya putar.</p><a class="pill" href="https://open.spotify.com" target="_blank"><svg viewBox="0 0 24 24" fill="#1DB954"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.52 17.34a.75.75 0 0 1-1.03.25c-2.83-1.73-6.39-2.12-10.58-1.16a.75.75 0 0 1-.34-1.46c4.54-1.04 8.48-.59 11.66 1.34.35.21.46.68.29 1.03zm1.47-3.27a.94.94 0 0 1-1.29.31c-3.24-1.99-8.18-2.57-12.01-1.41a.94.94 0 1 1-.54-1.8c4.32-1.31 9.68-.67 13.35 1.6.44.27.58.85.49 1.3zm.13-3.4C15.24 8.48 8.82 8.26 5.16 9.36a1.13 1.13 0 1 1-.65-2.16c4.14-1.25 11.04-1 15.38 1.66a1.13 1.13 0 0 1-1.16 1.94z"/></svg> Daily Rotation di Spotify <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M7 17L17 7M7 7h10v10"/></svg></a>
-<iframe src="https://open.spotify.com/embed/playlist/37i9dQZF1DX4WYpdgoIcn6" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe><p style="font-size:11px;color:#666;margin-top:8px">Playlist: NgodingTime - Ganti link embed dengan playlist Spotify lu sendiri kalo mau.</p></div></section>
-
+<section class="sec"><div class="music"><h2>A little music.<br><span>A lot of ideas.</span></h2><p style="color:#9ca3af;line-height:1.6;margin-top:12px">Musik yang menemani proses saya mengubah ide menjadi sesuatu yang nyata. Intip playlist yang sedang sering saya putar.</p><a class="pill" href="https://open.spotify.com" target="_blank">Daily Rotation di Spotify</a>
+<iframe src="https://open.spotify.com/embed/playlist/37i9dQZF1DX4WYpdgoIcn6" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe></div></section>
 <section class="sec"><div class="contact"><h2>Hubungi</h2><p>Ada yang mau didiskusikan? Langsung kirim pesan aja ya...</p>
-<form onsubmit="sendWA(event)"><label>Nama</label><div class="inp"><svg viewBox="0 0 24 24" fill="none" stroke="#60a5fa" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><input id="nama" placeholder="Nama Anda" required></div><label>Email</label><div class="inp"><svg viewBox="0 0 24 24" fill="none" stroke="#60a5fa" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 6l-10 7L2 6"/></svg><input id="email" type="email" placeholder="Email Anda" required></div><label>Pesan</label><div class="inp"><svg viewBox="0 0 24 24" fill="none" stroke="#60a5fa" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><textarea id="pesan" placeholder="Pesan Anda" required></textarea></div><button class="btn"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/></svg> Kirim Pesan</button></form>
+<form onsubmit="sendWA(event)"><label>Nama</label><div class="inp"><input id="nama" placeholder="Nama Anda" required></div><label>Email</label><div class="inp"><input id="email" type="email" placeholder="Email Anda" required></div><label>Pesan</label><div class="inp"><textarea id="pesan" placeholder="Pesan Anda" required></textarea></div><button class="btn">Kirim Pesan</button></form>
 <div class="find"><h3>FIND ME</h3>
-<a href="https://instagram.com/dappaksec1337" target="_blank"><svg viewBox="0 0 24 24" fill="none" stroke="#e1306c" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="#e1306c"/></svg><div><b>Instagram</b><br><small>@dappaksec1337</small></div><span class="arrow">↗</span></a>
-<a href="https://tiktok.com/@dappak_md" target="_blank"><svg viewBox="0 0 24 24" fill="#fff"><path d="M16.6 3c.4 2.2 1.8 3.6 4.1 3.8v3c-1.6 0-3-.5-4.1-1.3v6.3c0 3.4-2.4 5.7-5.6 5.7-2.9 0-5-2.1-5-4.9 0-2.9 2.3-5 5.3-4.9.3 0 .6 0 .9.1v3.1c-.3-.1-.6-.2-1-.2-1.2 0-2.1.9-2.1 2 0 1.1.9 1.9 2 1.9 1.2 0 2.1-.9 2.1-2.3V3h3.4z"/></svg><div><b>TikTok</b><br><small>@dappak_md</small></div><span class="arrow">↗</span></a>
-<a href="https://wa.me/6283879195047" target="_blank"><svg viewBox="0 0 24 24" fill="#25D366"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.6-6.1c-.3-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1-.2.3-.7.8-.9 1-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.4-3c-.3-.4 0-.6.1-.8l.4-.5c.1-.2.1-.3 0-.5l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1.1 2.7c.1.2 1.9 2.9 4.6 4 .6.3 1.1.4 1.5.6.6.2 1.2.2 1.6.1.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2 0-.2-.1-.3-.4-.4z"/></svg><div><b>WhatsApp</b><br><small>6283879195047</small></div><span class="arrow">↗</span></a>
-<a href="mailto:d13000196@gmail.com"><svg viewBox="0 0 24 24" fill="#EA4335"><path d="M22 6l-10 7L2 6V5h20v1zM2 8l10 7 10-7v11H2V8z"/></svg><div><b>Gmail</b><br><small>d13000196@gmail.com</small></div><span class="arrow">↗</span></a>
+<a href="https://instagram.com/dappaksec1337" target="_blank"><div><b>Instagram</b><br><small>@dappaksec1337</small></div><span class="arrow">↗</span></a>
+<a href="https://tiktok.com/@dappak_md" target="_blank"><div><b>TikTok</b><br><small>@dappak_md</small></div><span class="arrow">↗</span></a>
+<a href="https://wa.me/6283879195047" target="_blank"><div><b>WhatsApp</b><br><small>6283879195047</small></div><span class="arrow">↗</span></a>
+<a href="mailto:d13000196@gmail.com"><div><b>Gmail</b><br><small>d13000196@gmail.com</small></div><span class="arrow">↗</span></a>
 </div></div></section>
 <footer><b style="color:#fff;font-size:16px">DappakSec.</b><p style="margin-top:10px">© 2026 DappakSec. All rights reserved.</p></footer>
 </div>
 <script>
 const cv=document.getElementById('stars'),ctx=cv.getContext('2d');let W,H,stars=[];function rs(){W=cv.width=innerWidth;H=cv.height=innerHeight;stars=Array.from({length:120},()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.5+.3,s:Math.random()*.8+.2,o:Math.random()}))}rs();addEventListener('resize',rs);
 function draw(){ctx.clearRect(0,0,W,H);stars.forEach(s=>{s.y+=s.s;if(s.y>H)s.y=0;s.x+=Math.sin(s.y/80)*.2;ctx.beginPath();ctx.arc(s.x,s.y,s.r,0,Math.PI*2);ctx.fillStyle=`rgba(255,255,255,${s.o})`;ctx.fill()});requestAnimationFrame(draw)}draw();
-const words=["React & Three.js","3D Creative Developer","Junior Developer","Seller Digital Product"];let wi=0,ci=0,del=false;function type(){const el=document.getElementById('typing');const w=words[wi];el.textContent=w.slice(0,ci)+(del?"":"|");if(!del){ci++;if(ci>w.length){del=true;setTimeout(type,1200);return}}else{ci--;if(ci==0){del=false;wi=(wi+1)%words.length}}setTimeout(type,del?40:90)}type();
-// FISIKA LANYARD + CARD - TARIK SEMUA ARAH, TALI MELAR, MENTAL BALIK
+const words=["React & Three.js","3D Creative Developer","Junior Developer","Seller Digital Product"];let wi=0,ci=0,del=false;function type(){const el=document.getElementById('typing');if(!el)return;const w=words[wi];el.textContent=w.slice(0,ci)+(del?"":"|");if(!del){ci++;if(ci>w.length){del=true;setTimeout(type,1200);return}}else{ci--;if(ci==0){del=false;wi=(wi+1)%words.length}}setTimeout(type,del?40:90)}type();
 const hang=document.getElementById('hang'), lanyard=document.getElementById('lanyard'), card=document.getElementById('idcard');
 let px=0, py=0, vx=0, vy=0, rot=0, vrot=0;
 let dragging=false, startX=0, startY=0, moved=0, downTime=0, lastX=0, lastY=0, lastT=0;
 let raf=null;
-
 function render(){
   hang.style.transform=`translate(${px}px, ${py}px) rotate(${rot}deg)`;
-  // TALI MELAR PAS DITARIK KE BAWAH / KE SAMPING
   let stretch = 1 + Math.max(0, py)*0.003 + Math.abs(px)*0.001;
   lanyard.style.transform=`scaleY(${Math.min(1.6, stretch)})`;
 }
 function physics(){
   if(!dragging){
-    // pegas balik ke 0 - kayak karet
     let ax = -0.08*px - 0.08*vx;
     let ay = -0.08*py - 0.08*vy;
     let ar = -0.08*rot - 0.08*vrot;
     vx+=ax; vy+=ay; vrot+=ar;
     px+=vx; py+=vy; rot+=vrot;
-    // kalo udah pelan banget, stop
     if(Math.abs(px)<0.1 && Math.abs(py)<0.1 && Math.abs(rot)<0.1 && Math.abs(vx)<0.1 && Math.abs(vy)<0.1){
       px=0; py=0; rot=0; vx=0; vy=0; vrot=0;
       render(); raf=null; return;
@@ -202,7 +184,6 @@ function physics(){
   raf=requestAnimationFrame(physics);
 }
 physics();
-
 hang.addEventListener('pointerdown',e=>{
   dragging=true; moved=0; downTime=Date.now();
   startX=e.clientX; startY=e.clientY; lastX=e.clientX; lastY=e.clientY; lastT=Date.now();
@@ -213,7 +194,6 @@ hang.addEventListener('pointermove',e=>{
   if(!dragging) return;
   let dx=e.clientX-startX, dy=e.clientY-startY;
   moved=Math.max(moved, Math.abs(dx)+Math.abs(dy));
-  // BATAS TARIK: biar gak kabur jauh
   px=Math.max(-110, Math.min(110, dx*0.6));
   py=Math.max(-60, Math.min(130, dy*0.6));
   rot=Math.max(-28, Math.min(28, dx*0.18));
@@ -225,12 +205,10 @@ hang.addEventListener('pointermove',e=>{
 function endDrag(){
   if(!dragging) return;
   dragging=false;
-  // KLIK DOANG = BALIK KE QR
   if(moved<10 && Date.now()-downTime<400){
     card.classList.toggle('flipped');
     px=0; py=0; rot=0; vx=0; vy=0; vrot=0; render(); return;
   }
-  // DILEPAS = MENTAL + AYUN SENDIRI
   vx=Math.max(-6, Math.min(6, vx*1.2));
   vy=Math.max(-6, Math.min(6, vy*1.2));
   vrot=Math.max(-2, Math.min(2, vrot));
@@ -238,9 +216,7 @@ function endDrag(){
 }
 hang.addEventListener('pointerup',endDrag);
 hang.addEventListener('pointercancel',endDrag);
-setTimeout(()=>{ vel=1.2; },600);
-scene.addEventListener('pointerup',endDrag);
-scene.addEventListener('pointercancel',endDrag);
+setTimeout(()=>{ vrot=1.2; physics(); },600);
 function toggleSound(){alert('Musik: putar playlist NgodingTime di bawah ya!')}
 function sendWA(e){e.preventDefault();const n=document.getElementById('nama').value,em=document.getElementById('email').value,p=document.getElementById('pesan').value;window.open("https://wa.me/6283879195047?text="+encodeURIComponent("Halo Daffa! Saya "+n+" ("+em+")\nPesan: "+p),"_blank")}
 </script>
