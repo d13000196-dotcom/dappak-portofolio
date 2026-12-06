@@ -391,328 +391,114 @@ if (!canvas) {
 
 function makeFrontTexture() {
   const c = document.createElement('canvas');
-  c.width = 700;
-  c.height = 1025;
-
+  c.width = 700; c.height = 1025;
   const ctx = c.getContext('2d');
 
-  // Background
-  const bg = ctx.createLinearGradient(0, 0, 700, 1025);
-  bg.addColorStop(0, '#f8f6ef');
-  bg.addColorStop(0.55, '#e9edf5');
-  bg.addColorStop(1, '#dce4f2');
+  // Background poster krem kaya Alfari
+  ctx.fillStyle = '#e9e4d6'; ctx.fillRect(0,0,700,1025);
 
-  ctx.fillStyle = bg;
-  ctx.fillRect(0, 0, 700, 1025);
+  // Noise / garis halus
+  ctx.strokeStyle = 'rgba(0,0,0,0.06)'; ctx.lineWidth = 1;
+  for(let x=0;x<=700;x+=22){ ctx.beginPath(); ctx.moveTo(x,0); ctx.lineTo(x,1025); ctx.stroke(); }
 
-  // Background grid
-  ctx.strokeStyle = 'rgba(25,45,85,0.075)';
-  ctx.lineWidth = 1;
-
-  for (let x = 0; x <= 700; x += 25) {
-    ctx.beginPath();
-    ctx.moveTo(x, 0);
-    ctx.lineTo(x, 1025);
-    ctx.stroke();
+  function text(v,x,y,s,col,weight='900',align='center'){
+    ctx.fillStyle=col; ctx.font=`${weight} ${s}px Arial, sans-serif`;
+    ctx.textAlign=align; ctx.textBaseline='middle'; ctx.fillText(v,x,y);
   }
 
-  for (let y = 0; y <= 1025; y += 25) {
-    ctx.beginPath();
-    ctx.moveTo(0, y);
-    ctx.lineTo(700, y);
-    ctx.stroke();
-  }
+  // Atas kiri JUNIOR + kanan logo sekolah
+  ctx.fillStyle='#111'; ctx.fillRect(28,28,105,42);
+  text('JUNIOR',80,49,24,'#fff',800);
+  text('SMPN 11',620,40,20,'#111',800,'right');
+  text('BANDAR LAMPUNG',620,64,14,'#111',700,'right');
 
-  function panel(x, y, w, h, fill, stroke = '#aab9d6') {
-    ctx.save();
-    ctx.shadowColor = 'rgba(12,25,55,0.20)';
-    ctx.shadowBlur = 16;
-    ctx.shadowOffsetY = 7;
+  // DEVELOPER GEDE
+  text('DEVELOPER',350,135,88,'#111',900);
 
-    ctx.fillStyle = fill;
-    ctx.beginPath();
-    ctx.roundRect(x, y, w, h, 18);
-    ctx.fill();
-
-    ctx.shadowColor = 'transparent';
-    ctx.lineWidth = 3;
-    ctx.strokeStyle = stroke;
-    ctx.stroke();
-
-    ctx.restore();
-  }
-
-  function text(value, x, y, size, color, weight = 'bold') {
-    ctx.fillStyle = color;
-    ctx.font = `${weight} ${size}px Arial`;
-    ctx.textAlign = 'center';
-    ctx.textBaseline = 'middle';
-    ctx.fillText(value, x, y);
-  }
-
-  // Decorative top strip
-  const top = ctx.createLinearGradient(0, 0, 700, 0);
-  top.addColorStop(0, '#101a36');
-  top.addColorStop(0.5, '#263b70');
-  top.addColorStop(1, '#101a36');
-
-  ctx.fillStyle = top;
-  ctx.fillRect(0, 0, 700, 13);
-
-  // Card hole
-  ctx.fillStyle = '#17213b';
-  ctx.beginPath();
-  ctx.roundRect(285, 25, 130, 25, 13);
-  ctx.fill();
-
-  ctx.fillStyle = '#dce5f5';
-  ctx.beginPath();
-  ctx.roundRect(305, 31, 90, 12, 6);
-  ctx.fill();
-
-  // Junior badge
-  panel(235, 75, 230, 65, '#17213b', '#526da8');
-  text('JUNIOR', 350, 108, 30, '#ffffff');
-
-  // School information
-  panel(75, 155, 550, 78, '#ffffff', '#b8c6df');
-  text('SMPN 11 BANDAR LAMPUNG', 350, 194, 27, '#17213b');
-
-  // Photo frame
-  panel(115, 255, 470, 430, '#17213b', '#526da8');
-
-  // Inner photo background
-  ctx.fillStyle = '#dce5f2';
-  ctx.beginPath();
-  ctx.roundRect(130, 270, 440, 400, 12);
-  ctx.fill();
-
+  // Foto full - pake profile.jpg
   const profile = new Image();
-
   profile.onload = () => {
-    const box = { x: 130, y: 270, w: 440, h: 400 };
-
-    // Show the entire original photo without cropping
-    const scale = Math.min(
-      box.w / profile.width,
-      box.h / profile.height
-    );
-
-    const w = profile.width * scale;
-    const h = profile.height * scale;
-
+    const box = {x:38,y:185,w:624,h:560};
+    const scale = Math.max(box.w/profile.width, box.h/profile.height);
+    const w = profile.width*scale, h = profile.height*scale;
     ctx.save();
-    ctx.beginPath();
-    ctx.roundRect(box.x, box.y, box.w, box.h, 12);
-    ctx.clip();
-
-    ctx.fillStyle = '#dce5f2';
-    ctx.fillRect(box.x, box.y, box.w, box.h);
-
-    ctx.drawImage(
-      profile,
-      box.x + (box.w - w) / 2,
-      box.y + (box.h - h) / 2,
-      w,
-      h
-    );
-
+    ctx.beginPath(); ctx.rect(box.x,box.y,box.w,box.h); ctx.clip();
+    ctx.drawImage(profile, box.x+(box.w-w)/2, box.y+(box.h-h)/2, w, h);
+    // overlay gelap bawah biar nama kebaca
+    const g = ctx.createLinearGradient(0,box.y+box.h-120,0,box.y+box.h);
+    g.addColorStop(0,'rgba(0,0,0,0)'); g.addColorStop(1,'rgba(0,0,0,0.45)');
+    ctx.fillStyle=g; ctx.fillRect(box.x,box.y+box.h-120,box.w,120);
     ctx.restore();
 
+    // Nama di atas foto
+    ctx.fillStyle='#fff'; ctx.fillRect(52,box.y+box.h-68,300,44);
+    ctx.fillStyle='#111'; ctx.font='800 26px Arial'; ctx.textAlign='left'; ctx.textBaseline='middle';
+    ctx.fillText('DAFFA ANDHIKA PRAJA',64,box.y+box.h-46);
     frontTexture.needsUpdate = true;
   };
-
-  profile.onerror = () => {
-    console.warn('Foto profile.jpg tidak ditemukan.');
-  };
-
   profile.src = 'profile.jpg';
 
-  // Developer label
-  panel(145, 705, 410, 65, '#263b70', '#6e8bc7');
-  text('DEVELOPER', 350, 738, 29, '#ffffff');
+  // Tulisan vertikal kanan - kaya TEKNIK JARINGAN nya Alfari
+  ctx.save(); ctx.translate(678,460); ctx.rotate(Math.PI/2);
+  text('SMPN 11 • BANDAR LAMPUNG',0,0,28,'#111',900); ctx.restore();
 
-  // Profession
-  panel(75, 790, 550, 65, '#ffffff', '#aab9d6');
-  text('DEVELOPER WEBSITE', 350, 823, 28, '#17213b');
+  // Bawah PORTFOLIO
+  text('PORTFOLIO',180,815,52,'#111',900,'left');
+  text('Don\'t repeat',480,800,18,'#333',400,'left');
+  text('yourself',480,825,18,'#333',400,'left');
 
-  // Name panel
-  panel(45, 875, 610, 78, '#101a36', '#5275bb');
-
-  // Name accent
-  ctx.fillStyle = '#5e91ff';
-  ctx.fillRect(65, 891, 7, 46);
-
-  text('DAFFA ANDHIKA PRAJA', 360, 914, 30, '#ffffff');
-
-  // Bottom label
-  panel(185, 970, 330, 43, '#263b70', '#6e8bc7');
-  text('PORTFOLIO', 350, 992, 23, '#ffffff');
-
-  // Corner details
-  ctx.fillStyle = '#5275bb';
-  ctx.fillRect(0, 13, 12, 75);
-  ctx.fillRect(688, 13, 12, 75);
-  ctx.fillRect(0, 950, 12, 75);
-  ctx.fillRect(688, 950, 12, 75);
-
+  // Border hitam tebel
+  ctx.strokeStyle='#111'; ctx.lineWidth=10; ctx.strokeRect(5,5,690,1015);
   return new THREE.CanvasTexture(c);
 }
-
+  
   // ==============================
   // 5. TEKSTUR BELAKANG
   // ==============================
-  
+
 function makeBackTexture() {
   const c = document.createElement('canvas');
-  c.width = 700;
-  c.height = 1025;
-
+  c.width = 700; c.height = 1025;
   const ctx = c.getContext('2d');
+  ctx.fillStyle = '#e9e4d6'; ctx.fillRect(0,0,700,1025);
 
-  const bg = ctx.createLinearGradient(0, 0, 700, 1025);
-  bg.addColorStop(0, '#f8f6ef');
-  bg.addColorStop(0.55, '#e9edf5');
-  bg.addColorStop(1, '#dce4f2');
-
-  ctx.fillStyle = bg;
-  ctx.fillRect(0, 0, 700, 1025);
-
-  // Grid
-  ctx.strokeStyle = 'rgba(25,45,85,0.07)';
-  ctx.lineWidth = 1;
-
-  for (let x = 0; x <= 700; x += 25) {
-    ctx.beginPath();
-    ctx.moveTo(x, 0);
-    ctx.lineTo(x, 1025);
-    ctx.stroke();
+  function text(v,x,y,s,col,weight='900',align='center'){
+    ctx.fillStyle=col; ctx.font=`${weight} ${s}px Arial, sans-serif`;
+    ctx.textAlign=align; ctx.textBaseline='middle'; ctx.fillText(v,x,y);
   }
-
-  for (let y = 0; y <= 1025; y += 25) {
-    ctx.beginPath();
-    ctx.moveTo(0, y);
-    ctx.lineTo(700, y);
-    ctx.stroke();
-  }
-
-  function panel(x, y, w, h, fill, stroke = '#aab9d6') {
-    ctx.save();
-    ctx.shadowColor = 'rgba(12,25,55,0.20)';
-    ctx.shadowBlur = 16;
-    ctx.shadowOffsetY = 7;
-
-    ctx.fillStyle = fill;
-    ctx.beginPath();
-    ctx.roundRect(x, y, w, h, 18);
-    ctx.fill();
-
-    ctx.shadowColor = 'transparent';
-    ctx.lineWidth = 3;
-    ctx.strokeStyle = stroke;
-    ctx.stroke();
-
-    ctx.restore();
-  }
-
-  function text(value, x, y, size, color) {
-    ctx.fillStyle = color;
-    ctx.font = `bold ${size}px Arial`;
-    ctx.textAlign = 'center';
-    ctx.textBaseline = 'middle';
-    ctx.fillText(value, x, y);
-  }
-
-  // Top strip
-  const top = ctx.createLinearGradient(0, 0, 700, 0);
-  top.addColorStop(0, '#101a36');
-  top.addColorStop(0.5, '#263b70');
-  top.addColorStop(1, '#101a36');
-
-  ctx.fillStyle = top;
-  ctx.fillRect(0, 0, 700, 13);
-
-  // Card hole
-  ctx.fillStyle = '#17213b';
-  ctx.beginPath();
-  ctx.roundRect(285, 25, 130, 25, 13);
-  ctx.fill();
-
-  ctx.fillStyle = '#dce5f5';
-  ctx.beginPath();
-  ctx.roundRect(305, 31, 90, 12, 6);
-  ctx.fill();
 
   // Header
-  panel(90, 85, 520, 90, '#17213b', '#526da8');
-  text('SCAN HERE', 350, 120, 36, '#ffffff');
-  text('SMPN 11 BANDAR LAMPUNG', 350, 151, 21, '#dce5f5');
+  text('SCAN HERE',100,60,26,'#111',900,'left');
+  text('SMPN 11',610,50,20,'#111',800,'right');
+  text('BANDAR LAMPUNG',610,75,14,'#111',700,'right');
 
-  // QR frame
-  panel(145, 205, 410, 420, '#ffffff', '#526da8');
-
-  // QR inner border
-  ctx.fillStyle = '#edf2fa';
-  ctx.beginPath();
-  ctx.roundRect(165, 225, 370, 380, 12);
-  ctx.fill();
-
-  const qr = new Image();
-  qr.crossOrigin = 'anonymous';
-
+  // QR GEDE
+  ctx.fillStyle='#0a1a4a'; ctx.fillRect(38,110,624,560);
+  ctx.fillStyle='#fff'; ctx.fillRect(58,130,584,520);
+  const qr = new Image(); qr.crossOrigin='anonymous';
   qr.onload = () => {
-    ctx.save();
-    ctx.beginPath();
-    ctx.roundRect(180, 240, 340, 340, 8);
-    ctx.clip();
-
-    ctx.fillStyle = '#ffffff';
-    ctx.fillRect(180, 240, 340, 340);
-
-    ctx.drawImage(qr, 180, 240, 340, 340);
-
-    ctx.restore();
-
+    ctx.drawImage(qr,78,150,544,480);
     backTexture.needsUpdate = true;
   };
+  qr.src = 'https://api.qrserver.com/v1/create-qr-code/?size=500x500&color=0a1a4a&bgcolor=ffffff&data=https://wa.me/6283879195047';
 
-  qr.onerror = () => {
-    console.warn('QR tidak berhasil dimuat.');
-  };
+  text('CONNECT OUR',350,700,30,'#111',900);
+  text('SOSMED',350,735,30,'#111',900);
 
-  qr.src =
-    'https://api.qrserver.com/v1/create-qr-code/?size=300x300&color=0a1a4a&bgcolor=ffffff&data=https://wa.me/6283879195047';
+  // Tulisan vertikal kanan
+  ctx.save(); ctx.translate(678,460); ctx.rotate(Math.PI/2);
+  text('DAFFA ANDHIKA PRAJA • JUNIOR DEVELOPER',0,0,26,'#111',900); ctx.restore();
 
-  // QR caption
-  panel(190, 645, 320, 55, '#263b70', '#6e8bc7');
-  text('CONNECT WITH ME', 350, 673, 24, '#ffffff');
+  // Nama bawah
+  ctx.fillStyle='#111'; ctx.fillRect(38,800,624,80);
+  text('DAFFA ANDHIKA PRAJA',350,830,30,'#fff',900);
+  text('Junior Developer',350,860,18,'#ccc',400);
+  text('PORTFOLIO • 2026',350,940,22,'#111',800);
 
-  // Name
-  panel(45, 730, 610, 90, '#101a36', '#5275bb');
-
-  ctx.fillStyle = '#5e91ff';
-  ctx.fillRect(65, 750, 7, 50);
-
-  text('DAFFA ANDHIKA PRAJA', 360, 776, 30, '#ffffff');
-
-  // Profession
-  panel(75, 850, 550, 75, '#263b70', '#6e8bc7');
-  text('JUNIOR DEVELOPER', 350, 888, 30, '#ffffff');
-
-  // Footer
-  panel(190, 950, 320, 48, '#ffffff', '#aab9d6');
-  text('PORTFOLIO • 2026', 350, 975, 22, '#17213b');
-
-  // Corner accents
-  ctx.fillStyle = '#5275bb';
-  ctx.fillRect(0, 13, 12, 75);
-  ctx.fillRect(688, 13, 12, 75);
-  ctx.fillRect(0, 950, 12, 75);
-  ctx.fillRect(688, 950, 12, 75);
-
+  ctx.strokeStyle='#111'; ctx.lineWidth=10; ctx.strokeRect(5,5,690,1015);
   return new THREE.CanvasTexture(c);
 }
-
+  
   const frontTexture = makeFrontTexture();
   const backTexture = makeBackTexture();
 
@@ -769,17 +555,26 @@ cardPivot.add(backFace);
   const anchor = new THREE.Vector3(0, 3.3, 0);
   const hookLocal = new THREE.Vector3(0, 2.42, 0);
 
-  const ropeMaterial = new THREE.MeshStandardMaterial({
-    color: 0x17213b,
-    roughness: 0.65,
-    metalness: 0.15
-  });
-
+// === LANYARD TEXTURE DAFFA ===
+function makeLanyardTexture(){
+  const c = document.createElement('canvas');
+  c.width = 1024; c.height = 128;
+  const ctx = c.getContext('2d');
+  ctx.fillStyle = '#0a0a0a'; ctx.fillRect(0,0,1024,128);
+  ctx.fillStyle = '#fff'; ctx.font = '800 56px Arial'; ctx.textAlign='left'; ctx.textBaseline='middle';
+  // Kalo kepanjangan di HP, ganti string di bawah jadi "DAFFA ANDHIKA P"
+  ctx.fillText('DAFFA ANDHIKA PRAJA  •  DAFFA ANDHIKA PRAJA  •', 20, 68);
+  const t = new THREE.CanvasTexture(c);
+  t.wrapS = THREE.RepeatWrapping; t.repeat.set(3,1);
+  t.colorSpace = THREE.SRGBColorSpace;
+  return t;
+}
+  
   const ropeEdgeMaterial = new THREE.MeshStandardMaterial({
-    color: 0x526b9e,
-    roughness: 0.5
-  });
-
+  color: 0x111111,
+  roughness: 0.5
+});
+  
   let ropeMesh;
   let ropeEdge;
 
