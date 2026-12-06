@@ -382,13 +382,12 @@ if(canvas){
   const backFace=new THREE.Mesh(faceGeometry, new THREE.MeshBasicMaterial({map:backTexture}));
   backFace.position.z=-0.112; backFace.rotation.y=Math.PI; cardPivot.add(backFace);
 
-  // Jepitan besi kaya Alfari - kotak + ring
-  const metal=new THREE.MeshStandardMaterial({color:0xc6cbd5,metalness:0.95,roughness:0.2});
-  const clip=new THREE.Mesh(new THREE.BoxGeometry(0.55,0.2,0.16), metal);
-  clip.position.set(0,2.12,0.12); cardPivot.add(clip);
-  const ring=new THREE.Mesh(new THREE.TorusGeometry(0.17,0.035,12,32), metal);
-  ring.position.set(0,2.29,0.12); cardPivot.add(ring);
-
+  // Jepitan besi kotak GEDE kaya Alfari
+const metal=new THREE.MeshStandardMaterial({color:0xd7dae2,metalness:0.95,roughness:0.15});
+const clip=new THREE.Mesh(new THREE.BoxGeometry(0.7,0.42,0.12), metal);
+clip.position.set(0,2.15,0.12); cardPivot.add(clip);
+const ring=new THREE.Mesh(new THREE.TorusGeometry(0.22,0.05,12,32), metal);
+ring.position.set(0,2.42,0.12); cardPivot.add(ring);
   const anchor=new THREE.Vector3(0,3.3,0);
   const hookLocal=new THREE.Vector3(0,2.42,0);
 
