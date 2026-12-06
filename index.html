@@ -392,29 +392,50 @@ if(canvas){
   const anchor=new THREE.Vector3(0,3.3,0);
   const hookLocal=new THREE.Vector3(0,2.42,0);
 
-  // === TALI HITAM ADA NAMA - INI YANG LU MAU ===
-  function makeLanyardTexture(){
-    const c=document.createElement('canvas'); c.width=1024; c.height=128;
-    const ctx=c.getContext('2d');
-    ctx.fillStyle='#0a0a0a'; ctx.fillRect(0,0,1024,128);
-    ctx.fillStyle='#ffffff'; ctx.font='800 52px Arial'; ctx.textAlign='left'; ctx.textBaseline='middle';
-    // Kalo nama kepanjangan, otomatis jadi DAFFA ANDHIKA P
-    ctx.fillText('DAFFA ANDHIKA PRAJA  -  DAFFA ANDHIKA PRAJA  -',20,68);
-    const t=new THREE.CanvasTexture(c); t.wrapS=THREE.RepeatWrapping; t.repeat.set(3,1); t.colorSpace=THREE.SRGBColorSpace; return t;
-  }
-  const ropeMaterial=new THREE.MeshStandardMaterial({map:makeLanyardTexture(), roughness:0.65, metalness:0.15});
-  const ropeEdgeMaterial=new THREE.MeshStandardMaterial({color:0x111111, roughness:0.5});
+  // === TALI PITA LEBAR ALA ALFARI ===
+function makeLanyardTexture(){
+  const c=document.createElement('canvas'); c.width=256; c.height=1024;
+  const ctx=c.getContext('2d');
+  ctx.fillStyle='#0a0a0a'; ctx.fillRect(0,0,256,1024);
+  ctx.fillStyle='#ffffff'; ctx.font='800 72px Arial'; ctx.textAlign='center'; ctx.textBaseline='middle';
+  ctx.save(); ctx.translate(128,512); ctx.rotate(-Math.PI/2);
+  ctx.fillText('DAFFA ANDHIKA P',0,0);
+  ctx.restore();
+  const t=new THREE.CanvasTexture(c); t.colorSpace=THREE.SRGBColorSpace; return t;
+}
+const ropeMaterial=new THREE.MeshStandardMaterial({map:makeLanyardTexture(), roughness:0.7, metalness:0.05, side:THREE.DoubleSide});
 
-  let ropeMesh, ropeEdge;
-  function updateRope(){
-    const hook=hookLocal.clone().applyMatrix4(cardPivot.matrixWorld);
-    const mid=new THREE.Vector3((anchor.x+hook.x)/2,(anchor.y+hook.y)/2+0.12,0);
-    const curve=new THREE.CatmullRomCurve3([anchor,new THREE.Vector3(anchor.x,anchor.y-0.65,0),mid,new THREE.Vector3(hook.x,hook.y+0.5,0),hook]);
-    const newGeometry=new THREE.TubeGeometry(curve,36,0.095,10,false);
-    if(ropeMesh){ ropeMesh.geometry.dispose(); ropeMesh.geometry=newGeometry; } else { ropeMesh=new THREE.Mesh(newGeometry,ropeMaterial); scene.add(ropeMesh); }
-    const edgeGeometry=new THREE.TubeGeometry(curve,36,0.018,6,false);
-    if(ropeEdge){ ropeEdge.geometry.dispose(); ropeEdge.geometry=edgeGeometry; } else { ropeEdge=new THREE.Mesh(edgeGeometry,ropeEdgeMaterial); scene.add(ropeEdge); }
+// Jepitan besi kotak GEDE kaya Alfari
+const metal=new THREE.MeshStandardMaterial({color:0xd7dae2,metalness:0.95,roughness:0.15});
+const clip=new THREE.Mesh(new THREE.BoxGeometry(0.7,0.42,0.12), metal);
+clip.position.set(0,2.15,0.12); cardPivot.add(clip);
+const ring=new THREE.Mesh(new THREE.TorusGeometry(0.22,0.05,12,32), metal);
+ring.position.set(0,2.42,0.12); cardPivot.add(ring);
+
+// Bikin pita pipih, bukan tali bulet
+function makeRibbonGeometry(curve, width){
+  const segments=40; const positions=[]; const uvs=[]; const indices=[];
+  for(let i=0;i<=segments;i++){
+    const t=i/segments; const p=curve.getPoint(t); const tangent=curve.getTangent(t);
+    const side=new THREE.Vector3(-tangent.y, tangent.x, 0).normalize().multiplyScalar(width/2);
+    positions.push(p.x-side.x, p.y-side.y, p.z, p.x+side.x, p.y+side.y, p.z);
+    uvs.push(0,t, 1,t);
+    if(i<segments){ const a=i*2; indices.push(a,a+1,a+2, a+1,a+3,a+2); }
   }
+  const g=new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.Float32BufferAttribute(positions,3));
+  g.setAttribute('uv', new THREE.Float32BufferAttribute(uvs,2));
+  g.setIndex(indices); g.computeVertexNormals(); return g;
+}
+
+let ropeMesh;
+function updateRope(){
+  const hook=hookLocal.clone().applyMatrix4(cardPivot.matrixWorld);
+  const mid=new THREE.Vector3((anchor.x+hook.x)/2,(anchor.y+hook.y)/2+0.12,0);
+  const curve=new THREE.CatmullRomCurve3([anchor,new THREE.Vector3(anchor.x,anchor.y-0.65,0),mid,new THREE.Vector3(hook.x,hook.y+0.5,0),hook]);
+  const newGeometry=makeRibbonGeometry(curve, 0.42);
+  if(ropeMesh){ ropeMesh.geometry.dispose(); ropeMesh.geometry=newGeometry; } else { ropeMesh=new THREE.Mesh(newGeometry,ropeMaterial); scene.add(ropeMesh); }
+}
 
   const raycaster=new THREE.Raycaster(); const pointer=new THREE.Vector2();
   const dragPlane=new THREE.Plane(new THREE.Vector3(0,0,1),0);
