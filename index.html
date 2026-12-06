@@ -601,13 +601,13 @@ if (!canvas) {
   const faceGeometry = new THREE.PlaneGeometry(2.66, 3.96);
 
   const frontFace = new THREE.Mesh(faceGeometry, faceMaterial);
-  frontFace.position.z = 0.075;
-  cardPivot.add(frontFace);
+frontFace.position.z = 0.112;
+cardPivot.add(frontFace);
 
-  const backFace = new THREE.Mesh(faceGeometry, backMaterial);
-  backFace.position.z = -0.075;
-  backFace.rotation.y = Math.PI;
-  cardPivot.add(backFace);
+const backFace = new THREE.Mesh(faceGeometry, backMaterial);
+backFace.position.z = -0.112;
+backFace.rotation.y = Math.PI;
+cardPivot.add(backFace);
 
   // ==============================
   // 6. KLIP DAN RING METAL
