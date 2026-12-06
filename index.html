@@ -301,6 +301,7 @@ if(canvas){
   const rimLight = new THREE.PointLight(0x4b8dff,18,15); rimLight.position.set(4,1,4); scene.add(rimLight);
 
   const CARD_W=2.8, CARD_H=4.1, ROPE_LENGTH=2.75;
+  // PIVOT DI LUBANG ATAS - BIAR PAS DIBALIK, KAYA NGEGANTUNG BENERAN
   const cardPivot = new THREE.Group(); scene.add(cardPivot);
   cardPivot.position.set(0,-1.5,0);
 
@@ -316,50 +317,84 @@ if(canvas){
   const body = new THREE.Mesh(bodyGeometry, new THREE.MeshStandardMaterial({color:0x101a36,metalness:0.65,roughness:0.28}));
   cardPivot.add(body);
 
+  // === CARD DEPAN - UPGRADE: KOTAK-KOTAK + NAMA MIRING + FOTO FULL + BLUR BLEND ===
   function makeFrontTexture(){
     const c=document.createElement('canvas'); c.width=700; c.height=1025;
     const ctx=c.getContext('2d');
     ctx.fillStyle='#e9e4d6'; ctx.fillRect(0,0,700,1025);
+    // Kotak-kotak tipis kaya Alfari
+    ctx.strokeStyle='rgba(0,0,0,0.06)'; ctx.lineWidth=1;
+    for(let x=0;x<700;x+=28){ ctx.beginPath(); ctx.moveTo(x,0); ctx.lineTo(x,1025); ctx.stroke(); }
+    for(let y=0;y<1025;y+=28){ ctx.beginPath(); ctx.moveTo(0,y); ctx.lineTo(700,y); ctx.stroke(); }
     function text(v,x,y,s,col,weight,align){ ctx.fillStyle=col; ctx.font=(weight||900)+' '+s+'px Arial'; ctx.textAlign=align||'center'; ctx.textBaseline='middle'; ctx.fillText(v,x,y); }
-    ctx.fillStyle='#111'; ctx.fillRect(28,28,105,42); text('JUNIOR',80,49,24,'#fff',800);
-    text('SMPN 11',620,40,20,'#111',800,'right'); text('BANDAR LAMPUNG',620,64,14,'#111',700,'right');
-    text('DEVELOPER',350,135,88,'#111',900);
+
+    // Lubang atas - tempat ring masuk
+    ctx.fillStyle='#0a0a0a'; ctx.beginPath(); ctx.roundRect(280,18,140,32,16); ctx.fill();
+
+    ctx.fillStyle='#0a1a4a'; ctx.fillRect(28,68,125,42); text('JUNIOR',90,89,24,'#fff',800);
+    text('SMPN 11',620,80,20,'#0a1a4a',800,'right'); text('BANDAR LAMPUNG',620,104,14,'#0a1a4a',700,'right');
+    text('DEVELOPER',350,170,86,'#0a1a4a',900);
+
     const profile=new Image();
     profile.onload=()=>{
-      const box={x:38,y:185,w:624,h:560}; const scale=Math.max(box.w/profile.width, box.h/profile.height);
+      const box={x:38,y:220,w:624,h:545};
+      const scale=Math.max(box.w/profile.width, box.h/profile.height);
       const w=profile.width*scale, h=profile.height*scale;
+      // FOTO FULL - MUKA DI TENGAH, GAK KEPOTONG
       ctx.save(); ctx.beginPath(); ctx.rect(box.x,box.y,box.w,box.h); ctx.clip();
-      ctx.drawImage(profile, box.x+(box.w-w)/2, box.y+(box.h-h)/2, w, h); ctx.restore();
-      ctx.fillStyle='#fff'; ctx.fillRect(52,box.y+box.h-68,330,44);
-      ctx.fillStyle='#111'; ctx.font='800 26px Arial'; ctx.textAlign='left'; ctx.fillText('DAFFA ANDHIKA PRAJA',64,box.y+box.h-46);
+      // Background biru kaya foto lu
+      ctx.fillStyle='#1e4a7a'; ctx.fillRect(box.x,box.y,box.w,box.h);
+      ctx.drawImage(profile, box.x+(box.w-w)/2, box.y+(box.h-h)/2 - 10, w, h);
+      // BLUR / FADE BIAR NYATU - BAWAH & ATAS DI-BLUR KE KREM
+      const grad=ctx.createLinearGradient(0,box.y+box.h-110,0,box.y+box.h);
+      grad.addColorStop(0,'rgba(233,228,214,0)'); grad.addColorStop(1,'rgba(233,228,214,0.95)');
+      ctx.fillStyle=grad; ctx.fillRect(box.x,box.y+box.h-110,box.w,110);
+      const gradTop=ctx.createLinearGradient(0,box.y,0,box.y+60);
+      gradTop.addColorStop(0,'rgba(233,228,214,0.9)'); gradTop.addColorStop(1,'rgba(233,228,214,0)');
+      ctx.fillStyle=gradTop; ctx.fillRect(box.x,box.y,box.w,60);
+      ctx.restore();
+      // NAMA MIRING -3 DEG - BIAR GAK FORMAL
+      ctx.save(); ctx.translate(215,box.y+box.h-55); ctx.rotate(-0.05);
+      ctx.fillStyle='#fff'; ctx.fillRect(-165,-22,330,44);
+      ctx.fillStyle='#111'; ctx.font='800 26px Arial'; ctx.textAlign='center'; ctx.fillText('DAFFA ANDHIKA PRAJA',0,0);
+      ctx.restore();
       frontTexture.needsUpdate=true;
     };
     profile.src='profile.jpg';
-    ctx.save(); ctx.translate(678,460); ctx.rotate(Math.PI/2); text('TEKNIK JARINGAN',0,0,28,'#111',900); ctx.restore();
-    text('PORTFOLIO',180,815,52,'#111',900,'left');
-    text('DONT REPEAT',480,800,18,'#333',400,'left'); text('YOURSELF',480,825,18,'#333',400,'left');
+    // Vertikal kanan
+    ctx.save(); ctx.translate(678,480); ctx.rotate(Math.PI/2); text('DEVELOPER WEBSITE',0,0,26,'#0a1a4a',900); ctx.restore();
+    // Rantai kiri bawah kaya Alfari - gambar manual
+    ctx.strokeStyle='#0a1a4a'; ctx.lineWidth=10; ctx.beginPath(); ctx.arc(60,760,45,0,Math.PI*1.5); ctx.stroke();
+    ctx.beginPath(); ctx.arc(110,800,45,0,Math.PI*1.2); ctx.stroke();
+    // Bar bawah PORTFOLIO
+    ctx.fillStyle='#0a1a4a'; ctx.fillRect(0,845,700,180);
+    text('PORTFOLIO',25,905,52,'#fff',900,'left');
+    text("Don't repeat",610,895,20,'#fff',400,'right'); text('yourself',610,925,20,'#fff',400,'right');
     ctx.strokeStyle='#111'; ctx.lineWidth=10; ctx.strokeRect(5,5,690,1015);
     return new THREE.CanvasTexture(c);
   }
+
   function makeBackTexture(){
     const c=document.createElement('canvas'); c.width=700; c.height=1025;
     const ctx=c.getContext('2d');
     ctx.fillStyle='#e9e4d6'; ctx.fillRect(0,0,700,1025);
     function text(v,x,y,s,col,weight,align){ ctx.fillStyle=col; ctx.font=(weight||900)+' '+s+'px Arial'; ctx.textAlign=align||'center'; ctx.textBaseline='middle'; ctx.fillText(v,x,y); }
-    text('SCAN HERE',100,60,26,'#111',900,'left');
-    text('SMPN 11',610,50,20,'#111',800,'right'); text('BANDAR LAMPUNG',610,75,14,'#111',700,'right');
-    ctx.fillStyle='#0a1a4a'; ctx.fillRect(38,110,624,560);
-    ctx.fillStyle='#fff'; ctx.fillRect(58,130,584,520);
+    ctx.fillStyle='#0a0a0a'; ctx.beginPath(); ctx.roundRect(280,18,140,32,16); ctx.fill();
+    text('SCAN HERE',100,70,26,'#111',900,'left');
+    text('SMPN 11',610,60,20,'#111',800,'right'); text('BANDAR LAMPUNG',610,85,14,'#111',700,'right');
+    ctx.fillStyle='#0a1a4a'; ctx.fillRect(38,120,624,560);
+    ctx.fillStyle='#fff'; ctx.fillRect(58,140,584,520);
     const qr=new Image(); qr.crossOrigin='anonymous';
-    qr.onload=()=>{ ctx.drawImage(qr,78,150,544,480); backTexture.needsUpdate=true; };
+    qr.onload=()=>{ ctx.drawImage(qr,78,160,544,480); backTexture.needsUpdate=true; };
     qr.src='https://api.qrserver.com/v1/create-qr-code/?size=500x500&color=0a1a4a&bgcolor=ffffff&data=https://wa.me/6283879195047';
-    text('CONNECT OUR',350,700,30,'#111',900); text('SOSMED',350,735,30,'#111',900);
+    text('CONNECT OUR',350,710,30,'#111',900); text('SOSMED',350,745,30,'#111',900);
     ctx.save(); ctx.translate(678,460); ctx.rotate(Math.PI/2); text('DAFFA ANDHIKA PRAJA - JUNIOR DEVELOPER',0,0,26,'#111',900); ctx.restore();
-    ctx.fillStyle='#111'; ctx.fillRect(38,800,624,80); text('DAFFA ANDHIKA PRAJA',350,830,30,'#fff',900);
-    text('Junior Developer',350,860,18,'#ccc',400); text('PORTFOLIO - 2026',350,940,22,'#111',800);
+    ctx.fillStyle='#0a1a4a'; ctx.fillRect(38,810,624,80); text('DAFFA ANDHIKA PRAJA',350,850,30,'#fff',900);
+    text('PORTFOLIO - 2026',350,950,22,'#111',800);
     ctx.strokeStyle='#111'; ctx.lineWidth=10; ctx.strokeRect(5,5,690,1015);
     return new THREE.CanvasTexture(c);
   }
+
   const frontTexture=makeFrontTexture(); const backTexture=makeBackTexture();
   frontTexture.colorSpace=THREE.SRGBColorSpace; backTexture.colorSpace=THREE.SRGBColorSpace;
   const faceGeometry=new THREE.PlaneGeometry(2.66,3.96);
@@ -368,49 +403,55 @@ if(canvas){
   const backFace=new THREE.Mesh(faceGeometry, new THREE.MeshBasicMaterial({map:backTexture}));
   backFace.position.z=-0.112; backFace.rotation.y=Math.PI; cardPivot.add(backFace);
 
-  // CUMA 1X - INI YANG BENER, YANG GEDE
+  // === GANTUNGAN ALA ALFARI - JEPITAN GEDE + RING MASUK LUBANG ===
   const metal=new THREE.MeshStandardMaterial({color:0xd7dae2,metalness:0.95,roughness:0.15});
-  const clip=new THREE.Mesh(new THREE.BoxGeometry(0.7,0.42,0.12), metal);
-  clip.position.set(0,2.15,0.12); cardPivot.add(clip);
+  const clip=new THREE.Mesh(new THREE.BoxGeometry(0.7,0.42,0.14), metal);
+  clip.position.set(0,2.32,0.12); cardPivot.add(clip);
   const ring=new THREE.Mesh(new THREE.TorusGeometry(0.22,0.05,12,32), metal);
-  ring.position.set(0,2.42,0.12); cardPivot.add(ring);
+  ring.position.set(0,2.05,0.12); cardPivot.add(ring);
 
   const anchor=new THREE.Vector3(0,3.3,0);
-  const hookLocal=new THREE.Vector3(0,2.42,0);
+  const hookLocal=new THREE.Vector3(0,2.55,0);
 
+  // === TALI HITAM TEBEL 3D - NAMA DIBACA ATAS KE BAWAH, GAK KEBALIK ===
   function makeLanyardTexture(){
     const c=document.createElement('canvas'); c.width=256; c.height=1024;
     const ctx=c.getContext('2d');
     ctx.fillStyle='#0a0a0a'; ctx.fillRect(0,0,256,1024);
-    ctx.fillStyle='#ffffff'; ctx.font='800 72px Arial'; ctx.textAlign='center'; ctx.textBaseline='middle';
-    ctx.save(); ctx.translate(128,512); ctx.rotate(-Math.PI/2);
+    ctx.fillStyle='#fff'; ctx.font='800 64px Arial'; ctx.textAlign='center'; ctx.textBaseline='middle';
+    // Putar +90 biar dibaca atas -> bawah kaya Alfari, bukan kebalik
+    ctx.save(); ctx.translate(128,512); ctx.rotate(Math.PI/2);
     ctx.fillText('DAFFA ANDHIKA P',0,0);
     ctx.restore();
     const t=new THREE.CanvasTexture(c); t.colorSpace=THREE.SRGBColorSpace; return t;
   }
-  const ropeMaterial=new THREE.MeshStandardMaterial({map:makeLanyardTexture(), roughness:0.7, metalness:0.05, side:THREE.DoubleSide});
-  function makeRibbonGeometry(curve, width){
-    const segments=40; const positions=[]; const uvs=[]; const indices=[];
+  const ropeMaterial=new THREE.MeshStandardMaterial({map:makeLanyardTexture(), roughness:0.6, metalness:0.1, side:THREE.DoubleSide});
+  const ropeEdgeMaterial=new THREE.MeshStandardMaterial({color:0x050505, roughness:0.5});
+
+  function makeThickRibbon(curve, width, thick){
+    const segments=40; const pos=[]; const uv=[]; const idx=[];
     for(let i=0;i<=segments;i++){
-      const t=i/segments; const p=curve.getPoint(t); const tangent=curve.getTangent(t);
-      const side=new THREE.Vector3(-tangent.y, tangent.x, 0).normalize().multiplyScalar(width/2);
-      positions.push(p.x-side.x, p.y-side.y, p.z, p.x+side.x, p.y+side.y, p.z);
-      uvs.push(0,t, 1,t);
-      if(i<segments){ const a=i*2; indices.push(a,a+1,a+2, a+1,a+3,a+2); }
+      const t=i/segments; const p=curve.getPoint(t); const tan=curve.getTangent(t);
+      const side=new THREE.Vector3(-tan.y, tan.x, 0).normalize().multiplyScalar(width/2);
+      // Depan + belakang + tebel samping - biar 3D, bukan kertas
+      pos.push(p.x-side.x, p.y-side.y, p.z+thick/2, p.x+side.x, p.y+side.y, p.z+thick/2, p.x-side.x, p.y-side.y, p.z-thick/2, p.x+side.x, p.y+side.y, p.z-thick/2);
+      uv.push(0,t, 1,t, 0,t, 1,t);
+      if(i<segments){ const a=i*4; idx.push(a,a+1,a+4, a+1,a+5,a+4, a+2,a+6,a+3, a+3,a+6,a+7); }
     }
     const g=new THREE.BufferGeometry();
-    g.setAttribute('position', new THREE.Float32BufferAttribute(positions,3));
-    g.setAttribute('uv', new THREE.Float32BufferAttribute(uvs,2));
-    g.setIndex(indices); g.computeVertexNormals(); return g;
+    g.setAttribute('position', new THREE.Float32BufferAttribute(pos,3));
+    g.setAttribute('uv', new THREE.Float32BufferAttribute(uv,2));
+    g.setIndex(idx); g.computeVertexNormals(); return g;
   }
   let ropeMesh;
   function updateRope(){
     const hook=hookLocal.clone().applyMatrix4(cardPivot.matrixWorld);
-    const mid=new THREE.Vector3((anchor.x+hook.x)/2,(anchor.y+hook.y)/2+0.12,0);
-    const curve=new THREE.CatmullRomCurve3([anchor,new THREE.Vector3(anchor.x,anchor.y-0.65,0),mid,new THREE.Vector3(hook.x,hook.y+0.5,0),hook]);
-    const newGeometry=makeRibbonGeometry(curve, 0.42);
-    if(ropeMesh){ ropeMesh.geometry.dispose(); ropeMesh.geometry=newGeometry; } else { ropeMesh=new THREE.Mesh(newGeometry,ropeMaterial); scene.add(ropeMesh); }
+    const mid=new THREE.Vector3((anchor.x+hook.x)/2,(anchor.y+hook.y)/2+0.1,0);
+    const curve=new THREE.CatmullRomCurve3([anchor,new THREE.Vector3(anchor.x,anchor.y-0.6,0),mid,new THREE.Vector3(hook.x,hook.y+0.4,0),hook]);
+    const ng=makeThickRibbon(curve, 0.42, 0.08);
+    if(ropeMesh){ ropeMesh.geometry.dispose(); ropeMesh.geometry=ng; } else { ropeMesh=new THREE.Mesh(ng,ropeMaterial); scene.add(ropeMesh); }
   }
+
   const raycaster=new THREE.Raycaster(); const pointer=new THREE.Vector2();
   const dragPlane=new THREE.Plane(new THREE.Vector3(0,0,1),0);
   const hitPoint=new THREE.Vector3(); const grabOffset=new THREE.Vector3();
@@ -449,7 +490,10 @@ if(canvas){
       vx*=Math.pow(0.985,dt*60); vy*=Math.pow(0.985,dt*60); constrainRope();
       const targetTilt=-vx*0.18; cardPivot.rotation.z+=(targetTilt-cardPivot.rotation.z)*Math.min(1,dt*5);
     }
+    // FLIP IKUT RING - JADI TALI IKUT MELILIT, BUKAN CUMA CARD YANG MUTER
     flipCurrent+=(flipTarget-flipCurrent)*Math.min(1,dt*9); cardPivot.rotation.y=flipCurrent;
+    // Pas dibalik, geser tali ke belakang biar keliatan melilit
+    if(ropeMesh) ropeMesh.position.z = Math.sin(flipCurrent)*-0.15;
     cardPivot.updateMatrixWorld(); updateRope(); renderer.render(scene,camera);
   }
   function resize(){
