@@ -286,537 +286,185 @@ document.querySelectorAll('.sec,.proj,.pf-card,.edu,.stat,.music,.komen,.contact
 
 <script type="module">
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
-
 const canvas = document.getElementById('threeCardCanvas');
-if (!canvas) {
-  console.error('Canvas threeCardCanvas tidak ditemukan.');
-} else {
-
-  // ==============================
-  // 1. SCENE DAN RENDERER
-  // ==============================
+if(canvas){
   const scene = new THREE.Scene();
-
-  const camera = new THREE.PerspectiveCamera(
-    38,
-    320 / 620,
-    0.1,
-    100
-  );
-  camera.position.set(0, 0, 12);
-
-  const renderer = new THREE.WebGLRenderer({
-    canvas,
-    antialias: true,
-    alpha: true
-  });
-
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  const camera = new THREE.PerspectiveCamera(38, 320/620, 0.1, 100);
+  camera.position.set(0,0,12);
+  const renderer = new THREE.WebGLRenderer({canvas, antialias:true, alpha:true});
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio,2));
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.15;
+  scene.add(new THREE.AmbientLight(0xffffff,1.5));
+  const keyLight = new THREE.DirectionalLight(0xffffff,3); keyLight.position.set(-4,7,8); scene.add(keyLight);
+  const rimLight = new THREE.PointLight(0x4b8dff,18,15); rimLight.position.set(4,1,4); scene.add(rimLight);
 
-  // ==============================
-  // 2. PENCAHAYAAN
-  // ==============================
-  scene.add(new THREE.AmbientLight(0xffffff, 1.5));
+  const CARD_W=2.8, CARD_H=4.1, ROPE_LENGTH=2.75;
+  const cardPivot = new THREE.Group(); scene.add(cardPivot);
+  cardPivot.position.set(0,-1.5,0);
 
-  const keyLight = new THREE.DirectionalLight(0xffffff, 3);
-  keyLight.position.set(-4, 7, 8);
-  scene.add(keyLight);
-
-  const rimLight = new THREE.PointLight(0x4b8dff, 18, 15);
-  rimLight.position.set(4, 1, 4);
-  scene.add(rimLight);
-
-  // ==============================
-  // 3. BAHAN DAN UKURAN CARD
-  // ==============================
-  const CARD_W = 2.8;
-  const CARD_H = 4.1;
-  const ROPE_LENGTH = 2.75;
-
-  const cardPivot = new THREE.Group();
-  scene.add(cardPivot);
-
-  // Posisi card awal
-  cardPivot.position.set(0, -1.5, 0);
-
-  function roundedShape(w, h, r) {
-    const x = -w / 2;
-    const y = -h / 2;
-
-    const s = new THREE.Shape();
-    s.moveTo(x + r, y);
-    s.lineTo(x + w - r, y);
-    s.quadraticCurveTo(x + w, y, x + w, y + r);
-    s.lineTo(x + w, y + h - r);
-    s.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
-    s.lineTo(x + r, y + h);
-    s.quadraticCurveTo(x, y + h, x, y + h - r);
-    s.lineTo(x, y + r);
-    s.quadraticCurveTo(x, y, x + r, y);
-    return s;
+  function roundedShape(w,h,r){
+    const x=-w/2,y=-h/2; const s=new THREE.Shape();
+    s.moveTo(x+r,y); s.lineTo(x+w-r,y); s.quadraticCurveTo(x+w,y,x+w,y+r);
+    s.lineTo(x+w,y+h-r); s.quadraticCurveTo(x+w,y+h,x+w-r,y+h);
+    s.lineTo(x+r,y+h); s.quadraticCurveTo(x,y+h,x,y+h-r);
+    s.lineTo(x,y+r); s.quadraticCurveTo(x,y,x+r,y); return s;
   }
-
-  const bodyGeometry = new THREE.ExtrudeGeometry(
-    roundedShape(CARD_W, CARD_H, 0.18),
-    {
-      depth: 0.12,
-      bevelEnabled: true,
-      bevelSegments: 4,
-      steps: 1,
-      bevelSize: 0.045,
-      bevelThickness: 0.045,
-      curveSegments: 12
-    }
-  );
-
+  const bodyGeometry = new THREE.ExtrudeGeometry(roundedShape(CARD_W,CARD_H,0.18),{depth:0.12,bevelEnabled:true,bevelSegments:4,steps:1,bevelSize:0.045,bevelThickness:0.045,curveSegments:12});
   bodyGeometry.center();
-
-  const body = new THREE.Mesh(
-    bodyGeometry,
-    new THREE.MeshStandardMaterial({
-      color: 0x101a36,
-      metalness: 0.65,
-      roughness: 0.28
-    })
-  );
-
+  const body = new THREE.Mesh(bodyGeometry, new THREE.MeshStandardMaterial({color:0x101a36,metalness:0.65,roughness:0.28}));
   cardPivot.add(body);
 
-  // ==============================
-  // 4. TEKSTUR DEPAN
-  // ==============================
-
-function makeFrontTexture() {
-  const c = document.createElement('canvas');
-  c.width = 700; c.height = 1025;
-  const ctx = c.getContext('2d');
-
-  // Background poster krem kaya Alfari
-  ctx.fillStyle = '#e9e4d6'; ctx.fillRect(0,0,700,1025);
-
-  // Noise / garis halus
-  ctx.strokeStyle = 'rgba(0,0,0,0.06)'; ctx.lineWidth = 1;
-  for(let x=0;x<=700;x+=22){ ctx.beginPath(); ctx.moveTo(x,0); ctx.lineTo(x,1025); ctx.stroke(); }
-
-  function text(v,x,y,s,col,weight='900',align='center'){
-    ctx.fillStyle=col; ctx.font=`${weight} ${s}px Arial, sans-serif`;
-    ctx.textAlign=align; ctx.textBaseline='middle'; ctx.fillText(v,x,y);
-  }
-
-  // Atas kiri JUNIOR + kanan logo sekolah
-  ctx.fillStyle='#111'; ctx.fillRect(28,28,105,42);
-  text('JUNIOR',80,49,24,'#fff',800);
-  text('SMPN 11',620,40,20,'#111',800,'right');
-  text('BANDAR LAMPUNG',620,64,14,'#111',700,'right');
-
-  // DEVELOPER GEDE
-  text('DEVELOPER',350,135,88,'#111',900);
-
-  // Foto full - pake profile.jpg
-  const profile = new Image();
-  profile.onload = () => {
-    const box = {x:38,y:185,w:624,h:560};
-    const scale = Math.max(box.w/profile.width, box.h/profile.height);
-    const w = profile.width*scale, h = profile.height*scale;
-    ctx.save();
-    ctx.beginPath(); ctx.rect(box.x,box.y,box.w,box.h); ctx.clip();
-    ctx.drawImage(profile, box.x+(box.w-w)/2, box.y+(box.h-h)/2, w, h);
-    // overlay gelap bawah biar nama kebaca
-    const g = ctx.createLinearGradient(0,box.y+box.h-120,0,box.y+box.h);
-    g.addColorStop(0,'rgba(0,0,0,0)'); g.addColorStop(1,'rgba(0,0,0,0.45)');
-    ctx.fillStyle=g; ctx.fillRect(box.x,box.y+box.h-120,box.w,120);
-    ctx.restore();
-
-    // Nama di atas foto
-    ctx.fillStyle='#fff'; ctx.fillRect(52,box.y+box.h-68,300,44);
-    ctx.fillStyle='#111'; ctx.font='800 26px Arial'; ctx.textAlign='left'; ctx.textBaseline='middle';
-    ctx.fillText('DAFFA ANDHIKA PRAJA',64,box.y+box.h-46);
-    frontTexture.needsUpdate = true;
-  };
-  profile.src = 'profile.jpg';
-
-  // Tulisan vertikal kanan - kaya TEKNIK JARINGAN nya Alfari
-  ctx.save(); ctx.translate(678,460); ctx.rotate(Math.PI/2);
-  text('SMPN 11 • BANDAR LAMPUNG',0,0,28,'#111',900); ctx.restore();
-
-  // Bawah PORTFOLIO
-  text('PORTFOLIO',180,815,52,'#111',900,'left');
-  text('DONT REPEAT',480,800,18,'#333',400,'left');
-  text('YOURSELF',480,825,18,'#333',400,'left');
-
-  // Border hitam tebel
-  ctx.strokeStyle='#111'; ctx.lineWidth=10; ctx.strokeRect(5,5,690,1015);
-  return new THREE.CanvasTexture(c);
-}
-  
-  // ==============================
-  // 5. TEKSTUR BELAKANG
-  // ==============================
-
-function makeBackTexture() {
-  const c = document.createElement('canvas');
-  c.width = 700; c.height = 1025;
-  const ctx = c.getContext('2d');
-  ctx.fillStyle = '#e9e4d6'; ctx.fillRect(0,0,700,1025);
-
-  function text(v,x,y,s,col,weight='900',align='center'){
-    ctx.fillStyle=col; ctx.font=`${weight} ${s}px Arial, sans-serif`;
-    ctx.textAlign=align; ctx.textBaseline='middle'; ctx.fillText(v,x,y);
-  }
-
-  // Header
-  text('SCAN HERE',100,60,26,'#111',900,'left');
-  text('SMPN 11',610,50,20,'#111',800,'right');
-  text('BANDAR LAMPUNG',610,75,14,'#111',700,'right');
-
-  // QR GEDE
-  ctx.fillStyle='#0a1a4a'; ctx.fillRect(38,110,624,560);
-  ctx.fillStyle='#fff'; ctx.fillRect(58,130,584,520);
-  const qr = new Image(); qr.crossOrigin='anonymous';
-  qr.onload = () => {
-    ctx.drawImage(qr,78,150,544,480);
-    backTexture.needsUpdate = true;
-  };
-  qr.src = 'https://api.qrserver.com/v1/create-qr-code/?size=500x500&color=0a1a4a&bgcolor=ffffff&data=https://wa.me/6283879195047';
-
-  text('CONNECT OUR',350,700,30,'#111',900);
-  text('SOSMED',350,735,30,'#111',900);
-
-  // Tulisan vertikal kanan
-  ctx.save(); ctx.translate(678,460); ctx.rotate(Math.PI/2);
-  text('DAFFA ANDHIKA PRAJA • JUNIOR DEVELOPER',0,0,26,'#111',900); ctx.restore();
-
-  // Nama bawah
-  ctx.fillStyle='#111'; ctx.fillRect(38,800,624,80);
-  text('DAFFA ANDHIKA PRAJA',350,830,30,'#fff',900);
-  text('Junior Developer',350,860,18,'#ccc',400);
-  text('PORTFOLIO • 2026',350,940,22,'#111',800);
-
-  ctx.strokeStyle='#111'; ctx.lineWidth=10; ctx.strokeRect(5,5,690,1015);
-  return new THREE.CanvasTexture(c);
-}
-  
-  const frontTexture = makeFrontTexture();
-  const backTexture = makeBackTexture();
-
-  frontTexture.colorSpace = THREE.SRGBColorSpace;
-  backTexture.colorSpace = THREE.SRGBColorSpace;
-
-  const faceMaterial = new THREE.MeshBasicMaterial({
-    map: frontTexture
-  });
-
-  const backMaterial = new THREE.MeshBasicMaterial({
-    map: backTexture
-  });
-
-  const faceGeometry = new THREE.PlaneGeometry(2.66, 3.96);
-
-  const frontFace = new THREE.Mesh(faceGeometry, faceMaterial);
-frontFace.position.z = 0.112;
-cardPivot.add(frontFace);
-
-const backFace = new THREE.Mesh(faceGeometry, backMaterial);
-backFace.position.z = -0.112;
-backFace.rotation.y = Math.PI;
-cardPivot.add(backFace);
-
-  // ==============================
-  // 6. KLIP DAN RING METAL
-  // ==============================
-  const metal = new THREE.MeshStandardMaterial({
-    color: 0xc6cbd5,
-    metalness: 0.95,
-    roughness: 0.2
-  });
-
-  const clip = new THREE.Mesh(
-    new THREE.BoxGeometry(0.55, 0.2, 0.16),
-    metal
-  );
-
-  clip.position.set(0, 2.12, 0.12);
-  cardPivot.add(clip);
-
-  const ring = new THREE.Mesh(
-    new THREE.TorusGeometry(0.17, 0.035, 12, 32),
-    metal
-  );
-
-  ring.position.set(0, 2.29, 0.12);
-  cardPivot.add(ring);
-
-  // ==============================
-  // 7. TALI / LANYARD 3D
-  // ==============================
-  const anchor = new THREE.Vector3(0, 3.3, 0);
-  const hookLocal = new THREE.Vector3(0, 2.42, 0);
-
-// === LANYARD TEXTURE DAFFA ===
-function makeLanyardTexture(){
-  const c = document.createElement('canvas');
-  c.width = 1024; c.height = 128;
-  const ctx = c.getContext('2d');
-  ctx.fillStyle = '#0a0a0a'; ctx.fillRect(0,0,1024,128);
-  ctx.fillStyle = '#fff'; ctx.font = '800 56px Arial'; ctx.textAlign='left'; ctx.textBaseline='middle';
-  // Kalo kepanjangan di HP, ganti string di bawah jadi "DAFFA ANDHIKA P"
-  ctx.fillText('DAFFA ANDHIKA PRAJA  •  DAFFA ANDHIKA PRAJA  •', 20, 68);
-  const t = new THREE.CanvasTexture(c);
-  t.wrapS = THREE.RepeatWrapping; t.repeat.set(3,1);
-  t.colorSpace = THREE.SRGBColorSpace;
-  return t;
-}
-
-  const ropeMaterial = new THREE.MeshStandardMaterial({
-  map: makeLanyardTexture(),
-  roughness: 0.65,
-  metalness: 0.15
-});
-  
-  const ropeEdgeMaterial = new THREE.MeshStandardMaterial({
-  color: 0x111111,
-  roughness: 0.5
-});
-  
-  let ropeMesh;
-  let ropeEdge;
-
-  function updateRope() {
-    const hook = hookLocal.clone().applyMatrix4(cardPivot.matrixWorld);
-
-    const mid = new THREE.Vector3(
-      (anchor.x + hook.x) / 2,
-      (anchor.y + hook.y) / 2 + 0.12,
-      0
-    );
-
-    const curve = new THREE.CatmullRomCurve3([
-      anchor,
-      new THREE.Vector3(anchor.x, anchor.y - 0.65, 0),
-      mid,
-      new THREE.Vector3(hook.x, hook.y + 0.5, 0),
-      hook
-    ]);
-
-    const newGeometry = new THREE.TubeGeometry(curve, 36, 0.095, 10, false);
-
-    if (ropeMesh) {
-      ropeMesh.geometry.dispose();
-      ropeMesh.geometry = newGeometry;
-    } else {
-      ropeMesh = new THREE.Mesh(newGeometry, ropeMaterial);
-      scene.add(ropeMesh);
+  // === CARD DEPAN - ALA ALFARI ===
+  function makeFrontTexture(){
+    const c=document.createElement('canvas'); c.width=700; c.height=1025;
+    const ctx=c.getContext('2d');
+    ctx.fillStyle='#e9e4d6'; ctx.fillRect(0,0,700,1025);
+    function text(v,x,y,s,col,weight,align){
+      ctx.fillStyle=col; ctx.font=(weight||900)+' '+s+'px Arial'; ctx.textAlign=align||'center'; ctx.textBaseline='middle'; ctx.fillText(v,x,y);
     }
+    // Atas
+    ctx.fillStyle='#111'; ctx.fillRect(28,28,105,42); text('JUNIOR',80,49,24,'#fff',800);
+    text('SMPN 11',620,40,20,'#111',800,'right'); text('BANDAR LAMPUNG',620,64,14,'#111',700,'right');
+    text('DEVELOPER',350,135,88,'#111',900);
+    // Foto lu - pake profile.jpg
+    const profile=new Image();
+    profile.onload=()=>{
+      const box={x:38,y:185,w:624,h:560};
+      const scale=Math.max(box.w/profile.width, box.h/profile.height);
+      const w=profile.width*scale, h=profile.height*scale;
+      ctx.save(); ctx.beginPath(); ctx.rect(box.x,box.y,box.w,box.h); ctx.clip();
+      ctx.drawImage(profile, box.x+(box.w-w)/2, box.y+(box.h-h)/2, w, h); ctx.restore();
+      // Nama di atas foto - kaya Alfari
+      ctx.fillStyle='#fff'; ctx.fillRect(52,box.y+box.h-68,330,44);
+      ctx.fillStyle='#111'; ctx.font='800 26px Arial'; ctx.textAlign='left'; ctx.fillText('DAFFA ANDHIKA PRAJA',64,box.y+box.h-46);
+      frontTexture.needsUpdate=true;
+    };
+    profile.src='profile.jpg';
+    // Teks vertical kanan
+    ctx.save(); ctx.translate(678,460); ctx.rotate(Math.PI/2); text('TEKNIK JARINGAN',0,0,28,'#111',900); ctx.restore();
+    // Bawah
+    text('PORTFOLIO',180,815,52,'#111',900,'left');
+    text('DONT REPEAT',480,800,18,'#333',400,'left'); text('YOURSELF',480,825,18,'#333',400,'left');
+    ctx.strokeStyle='#111'; ctx.lineWidth=10; ctx.strokeRect(5,5,690,1015);
+    return new THREE.CanvasTexture(c);
+  }
 
-    const edgeGeometry = new THREE.TubeGeometry(
-      curve,
-      36,
-      0.018,
-      6,
-      false
-    );
+  function makeBackTexture(){
+    const c=document.createElement('canvas'); c.width=700; c.height=1025;
+    const ctx=c.getContext('2d');
+    ctx.fillStyle='#e9e4d6'; ctx.fillRect(0,0,700,1025);
+    function text(v,x,y,s,col,weight,align){
+      ctx.fillStyle=col; ctx.font=(weight||900)+' '+s+'px Arial'; ctx.textAlign=align||'center'; ctx.textBaseline='middle'; ctx.fillText(v,x,y);
+    }
+    text('SCAN HERE',100,60,26,'#111',900,'left');
+    text('SMPN 11',610,50,20,'#111',800,'right'); text('BANDAR LAMPUNG',610,75,14,'#111',700,'right');
+    ctx.fillStyle='#0a1a4a'; ctx.fillRect(38,110,624,560);
+    ctx.fillStyle='#fff'; ctx.fillRect(58,130,584,520);
+    const qr=new Image(); qr.crossOrigin='anonymous';
+    qr.onload=()=>{ ctx.drawImage(qr,78,150,544,480); backTexture.needsUpdate=true; };
+    qr.src='https://api.qrserver.com/v1/create-qr-code/?size=500x500&color=0a1a4a&bgcolor=ffffff&data=https://wa.me/6283879195047';
+    text('CONNECT OUR',350,700,30,'#111',900); text('SOSMED',350,735,30,'#111',900);
+    ctx.save(); ctx.translate(678,460); ctx.rotate(Math.PI/2); text('DAFFA ANDHIKA PRAJA - JUNIOR DEVELOPER',0,0,26,'#111',900); ctx.restore();
+    ctx.fillStyle='#111'; ctx.fillRect(38,800,624,80); text('DAFFA ANDHIKA PRAJA',350,830,30,'#fff',900);
+    text('Junior Developer',350,860,18,'#ccc',400); text('PORTFOLIO - 2026',350,940,22,'#111',800);
+    ctx.strokeStyle='#111'; ctx.lineWidth=10; ctx.strokeRect(5,5,690,1015);
+    return new THREE.CanvasTexture(c);
+  }
 
-    if (ropeEdge) {
-      ropeEdge.geometry.dispose();
-      ropeEdge.geometry = edgeGeometry;
-    } else {
-      ropeEdge = new THREE.Mesh(edgeGeometry, ropeEdgeMaterial);
-      scene.add(ropeEdge);
+  const frontTexture=makeFrontTexture();
+  const backTexture=makeBackTexture();
+  frontTexture.colorSpace=THREE.SRGBColorSpace; backTexture.colorSpace=THREE.SRGBColorSpace;
+  const faceGeometry=new THREE.PlaneGeometry(2.66,3.96);
+  const frontFace=new THREE.Mesh(faceGeometry, new THREE.MeshBasicMaterial({map:frontTexture}));
+  frontFace.position.z=0.112; cardPivot.add(frontFace);
+  const backFace=new THREE.Mesh(faceGeometry, new THREE.MeshBasicMaterial({map:backTexture}));
+  backFace.position.z=-0.112; backFace.rotation.y=Math.PI; cardPivot.add(backFace);
+
+  // Jepitan besi kaya Alfari - kotak + ring
+  const metal=new THREE.MeshStandardMaterial({color:0xc6cbd5,metalness:0.95,roughness:0.2});
+  const clip=new THREE.Mesh(new THREE.BoxGeometry(0.55,0.2,0.16), metal);
+  clip.position.set(0,2.12,0.12); cardPivot.add(clip);
+  const ring=new THREE.Mesh(new THREE.TorusGeometry(0.17,0.035,12,32), metal);
+  ring.position.set(0,2.29,0.12); cardPivot.add(ring);
+
+  const anchor=new THREE.Vector3(0,3.3,0);
+  const hookLocal=new THREE.Vector3(0,2.42,0);
+
+  // === TALI HITAM ADA NAMA - INI YANG LU MAU ===
+  function makeLanyardTexture(){
+    const c=document.createElement('canvas'); c.width=1024; c.height=128;
+    const ctx=c.getContext('2d');
+    ctx.fillStyle='#0a0a0a'; ctx.fillRect(0,0,1024,128);
+    ctx.fillStyle='#ffffff'; ctx.font='800 52px Arial'; ctx.textAlign='left'; ctx.textBaseline='middle';
+    // Kalo nama kepanjangan, otomatis jadi DAFFA ANDHIKA P
+    ctx.fillText('DAFFA ANDHIKA PRAJA  -  DAFFA ANDHIKA PRAJA  -',20,68);
+    const t=new THREE.CanvasTexture(c); t.wrapS=THREE.RepeatWrapping; t.repeat.set(3,1); t.colorSpace=THREE.SRGBColorSpace; return t;
+  }
+  const ropeMaterial=new THREE.MeshStandardMaterial({map:makeLanyardTexture(), roughness:0.65, metalness:0.15});
+  const ropeEdgeMaterial=new THREE.MeshStandardMaterial({color:0x111111, roughness:0.5});
+
+  let ropeMesh, ropeEdge;
+  function updateRope(){
+    const hook=hookLocal.clone().applyMatrix4(cardPivot.matrixWorld);
+    const mid=new THREE.Vector3((anchor.x+hook.x)/2,(anchor.y+hook.y)/2+0.12,0);
+    const curve=new THREE.CatmullRomCurve3([anchor,new THREE.Vector3(anchor.x,anchor.y-0.65,0),mid,new THREE.Vector3(hook.x,hook.y+0.5,0),hook]);
+    const newGeometry=new THREE.TubeGeometry(curve,36,0.095,10,false);
+    if(ropeMesh){ ropeMesh.geometry.dispose(); ropeMesh.geometry=newGeometry; } else { ropeMesh=new THREE.Mesh(newGeometry,ropeMaterial); scene.add(ropeMesh); }
+    const edgeGeometry=new THREE.TubeGeometry(curve,36,0.018,6,false);
+    if(ropeEdge){ ropeEdge.geometry.dispose(); ropeEdge.geometry=edgeGeometry; } else { ropeEdge=new THREE.Mesh(edgeGeometry,ropeEdgeMaterial); scene.add(ropeEdge); }
+  }
+
+  const raycaster=new THREE.Raycaster(); const pointer=new THREE.Vector2();
+  const dragPlane=new THREE.Plane(new THREE.Vector3(0,0,1),0);
+  const hitPoint=new THREE.Vector3(); const grabOffset=new THREE.Vector3();
+  let dragging=false, moved=0, downX=0, downY=0, lastX=0, lastY=0, lastTime=0, vx=0, vy=0, flipTarget=0, flipCurrent=0;
+  function pointerPosition(e){
+    const rect=canvas.getBoundingClientRect();
+    pointer.x=((e.clientX-rect.left)/rect.width)*2-1; pointer.y=-((e.clientY-rect.top)/rect.height)*2+1;
+    raycaster.setFromCamera(pointer,camera); raycaster.ray.intersectPlane(dragPlane,hitPoint);
+  }
+  function constrainRope(){
+    const hook=hookLocal.clone(); hook.applyQuaternion(cardPivot.quaternion); hook.add(cardPivot.position);
+    const dx=hook.x-anchor.x, dy=hook.y-anchor.y; const distance=Math.sqrt(dx*dx+dy*dy);
+    if(distance>ROPE_LENGTH){
+      const scale=ROPE_LENGTH/distance; const newHookX=anchor.x+dx*scale, newHookY=anchor.y+dy*scale;
+      cardPivot.position.x+=newHookX-hook.x; cardPivot.position.y+=newHookY-hook.y;
+      const radialX=dx/distance, radialY=dy/distance; const outwardVelocity=vx*radialX+vy*radialY;
+      if(outwardVelocity>0){ vx-=outwardVelocity*radialX; vy-=outwardVelocity*radialY; }
     }
   }
-
-  // ==============================
-  // 8. INTERAKSI DRAG
-  // ==============================
-  const raycaster = new THREE.Raycaster();
-  const pointer = new THREE.Vector2();
-  const dragPlane = new THREE.Plane(
-    new THREE.Vector3(0, 0, 1),
-    0
-  );
-
-  const hitPoint = new THREE.Vector3();
-  const grabOffset = new THREE.Vector3();
-
-  let dragging = false;
-  let moved = 0;
-  let downX = 0;
-  let downY = 0;
-  let lastX = 0;
-  let lastY = 0;
-  let lastTime = 0;
-
-  let vx = 0;
-  let vy = 0;
-
-  let flipTarget = 0;
-  let flipCurrent = 0;
-
-  function pointerPosition(e) {
-    const rect = canvas.getBoundingClientRect();
-
-    pointer.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
-    pointer.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
-
-    raycaster.setFromCamera(pointer, camera);
-    raycaster.ray.intersectPlane(dragPlane, hitPoint);
-  }
-
-  function constrainRope() {
-    const hook = hookLocal.clone();
-    hook.applyQuaternion(cardPivot.quaternion);
-    hook.add(cardPivot.position);
-
-    const dx = hook.x - anchor.x;
-    const dy = hook.y - anchor.y;
-    const distance = Math.sqrt(dx * dx + dy * dy);
-
-    if (distance > ROPE_LENGTH) {
-      const scale = ROPE_LENGTH / distance;
-
-      const newHookX = anchor.x + dx * scale;
-      const newHookY = anchor.y + dy * scale;
-
-      cardPivot.position.x += newHookX - hook.x;
-      cardPivot.position.y += newHookY - hook.y;
-
-      const radialX = dx / distance;
-      const radialY = dy / distance;
-      const outwardVelocity = vx * radialX + vy * radialY;
-
-      if (outwardVelocity > 0) {
-        vx -= outwardVelocity * radialX;
-        vy -= outwardVelocity * radialY;
-      }
-    }
-  }
-
-  canvas.addEventListener('pointerdown', e => {
-    pointerPosition(e);
-
-    dragging = true;
-    moved = 0;
-
-    downX = lastX = e.clientX;
-    downY = lastY = e.clientY;
-    lastTime = performance.now();
-
-    grabOffset.set(
-      cardPivot.position.x - hitPoint.x,
-      cardPivot.position.y - hitPoint.y,
-      0
-    );
-
-    vx = 0;
-    vy = 0;
-
-    canvas.setPointerCapture(e.pointerId);
+  canvas.addEventListener('pointerdown',e=>{ pointerPosition(e); dragging=true; moved=0; downX=lastX=e.clientX; downY=lastY=e.clientY; lastTime=performance.now(); grabOffset.set(cardPivot.position.x-hitPoint.x, cardPivot.position.y-hitPoint.y,0); vx=0; vy=0; canvas.setPointerCapture(e.pointerId); });
+  canvas.addEventListener('pointermove',e=>{
+    if(!dragging) return; pointerPosition(e);
+    moved=Math.max(moved, Math.abs(e.clientX-downX)+Math.abs(e.clientY-downY));
+    cardPivot.position.x=hitPoint.x+grabOffset.x; cardPivot.position.y=hitPoint.y+grabOffset.y;
+    const now=performance.now(); const dt=Math.max(1,now-lastTime);
+    vx=(e.clientX-lastX)/dt*0.025; vy=-(e.clientY-lastY)/dt*0.025;
+    lastX=e.clientX; lastY=e.clientY; lastTime=now; constrainRope();
   });
-
-  canvas.addEventListener('pointermove', e => {
-    if (!dragging) return;
-
-    pointerPosition(e);
-
-    moved = Math.max(
-      moved,
-      Math.abs(e.clientX - downX) + Math.abs(e.clientY - downY)
-    );
-
-    cardPivot.position.x = hitPoint.x + grabOffset.x;
-    cardPivot.position.y = hitPoint.y + grabOffset.y;
-
-    const now = performance.now();
-    const dt = Math.max(1, now - lastTime);
-
-    vx = (e.clientX - lastX) / dt * 0.025;
-    vy = -(e.clientY - lastY) / dt * 0.025;
-
-    lastX = e.clientX;
-    lastY = e.clientY;
-    lastTime = now;
-
-    constrainRope();
-  });
-
-  function releaseCard() {
-    if (!dragging) return;
-
-    dragging = false;
-
-    if (moved < 8) {
-      flipTarget = flipTarget === 0 ? Math.PI : 0;
+  function releaseCard(){ if(!dragging) return; dragging=false; if(moved<8){ flipTarget=flipTarget===0?Math.PI:0; } vx*=0.8; vy*=0.8; }
+  canvas.addEventListener('pointerup',releaseCard); canvas.addEventListener('pointercancel',releaseCard);
+  const clock=new THREE.Clock();
+  function animate(){
+    requestAnimationFrame(animate); const dt=Math.min(clock.getDelta(),0.035);
+    if(!dragging){
+      vy-=5.5*dt; cardPivot.position.x+=vx*dt*60; cardPivot.position.y+=vy*dt*60;
+      vx*=Math.pow(0.985,dt*60); vy*=Math.pow(0.985,dt*60); constrainRope();
+      const targetTilt=-vx*0.18; cardPivot.rotation.z+=(targetTilt-cardPivot.rotation.z)*Math.min(1,dt*5);
     }
-
-    vx *= 0.8;
-    vy *= 0.8;
+    flipCurrent+=(flipTarget-flipCurrent)*Math.min(1,dt*9); cardPivot.rotation.y=flipCurrent;
+    cardPivot.updateMatrixWorld(); updateRope(); renderer.render(scene,camera);
   }
-
-  canvas.addEventListener('pointerup', releaseCard);
-  canvas.addEventListener('pointercancel', releaseCard);
-
-  // ==============================
-  // 9. ANIMASI AYUNAN
-  // ==============================
-  const clock = new THREE.Clock();
-
-  function animate() {
-    requestAnimationFrame(animate);
-
-    const dt = Math.min(clock.getDelta(), 0.035);
-
-    if (!dragging) {
-      vy -= 5.5 * dt;
-
-      cardPivot.position.x += vx * dt * 60;
-      cardPivot.position.y += vy * dt * 60;
-
-      vx *= Math.pow(0.985, dt * 60);
-      vy *= Math.pow(0.985, dt * 60);
-
-      constrainRope();
-
-      const targetTilt = -vx * 0.18;
-      cardPivot.rotation.z +=
-        (targetTilt - cardPivot.rotation.z) * Math.min(1, dt * 5);
-    }
-
-    flipCurrent += (flipTarget - flipCurrent) * Math.min(1, dt * 9);
-    cardPivot.rotation.y = flipCurrent;
-
-    cardPivot.updateMatrixWorld();
-    updateRope();
-
-    renderer.render(scene, camera);
+  function resize(){
+    const width=canvas.clientWidth||320, height=canvas.clientHeight||620;
+    renderer.setSize(width,height,false); camera.aspect=width/height; camera.updateProjectionMatrix();
   }
-
-  // ==============================
-  // 10. RESPONSIVE
-  // ==============================
-  function resize() {
-    const width = canvas.clientWidth || 320;
-    const height = canvas.clientHeight || 620;
-
-    renderer.setSize(width, height, false);
-
-    camera.aspect = width / height;
-    camera.updateProjectionMatrix();
-  }
-
-  if (window.ResizeObserver) {
-    new ResizeObserver(resize).observe(canvas);
-  }
-
-  window.addEventListener('resize', resize);
-
-  resize();
-  cardPivot.updateMatrixWorld();
-  updateRope();
-  animate();
+  if(window.ResizeObserver){ new ResizeObserver(resize).observe(canvas); }
+  window.addEventListener('resize',resize);
+  resize(); cardPivot.updateMatrixWorld(); updateRope(); animate();
 }
 </script>
-      
+  
 </body></html>
