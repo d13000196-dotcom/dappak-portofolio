@@ -127,7 +127,7 @@ footer{padding:30px 0;text-align:center;color:#94a3b8;font-size:13px}
 
 <section class="hero">
 <div class="hang-stage"><canvas id="threeCardCanvas" aria-label="ID card 3D yang bisa ditarik dan dibalik"></canvas></div>
-<p class="hint">Tarik ke kanan card ke kanan, tarik ke kiri card ke kiri | Klik buat balik ke QR</p>
+<p class="hint">Tarik card ke kanan dan ke kiri agar card bergoyang | click buat balik card ke QR</p>
 <h1><span>Welcome to</span><br>My Portfolio</h1>
 <div class="type"><span id="typing"></span></div>
 <p class="bio">Aku suka ngulik hal baru, bereksperimen dengan kode, dan melihat ide random berubah jadi sesuatu yang nyata. Setiap project punya cerita dan prosesnya sendiri :D, dan itu yang bikin semuanya seru buat dijalanin.</p>
@@ -196,7 +196,7 @@ if(window.Lenis){lenis=new Lenis({duration:1.15,smoothWheel:true});lenis.stop();
 
 /* ===== LAYAR 1: TERMINAL, LALU PINDAH KE LAYAR 2 ===== */
 const loader=document.getElementById('loader'),lock=document.getElementById('lock');
-const lines=["> INITIALIZING DAFFA.EXE...","> LOADING CARD 3D... OK","> MOUNTING PROJECT MODULES... OK","> READY."];
+const lines=["> INITIALIZING DAPPAKDEV.EXE...","> LOADING CARD 3D... OK","> MOUNTING PROJECT MODULES... OK","> READY."];
 const termBody=document.getElementById('termBody'),termFill=document.getElementById('termFill'),termPct=document.getElementById('termPct');
 let progress=0,shown=0;
 const tick=setInterval(()=>{
