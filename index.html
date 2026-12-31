@@ -5,45 +5,54 @@
 <meta name="google-site-verification" content="_dugTdZmeX7oVVk9LeehDWm2tj2K6oQz4OUPmINrQfw">
 <title>DappakDev. - DAFFA ANDHIKA PRAJA</title>
 <meta name="description" content="Portfolio Daffa Andhika Praja, Junior Developer dan seller digital product via DAP ORDER.">
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:auto}
 body{background:linear-gradient(180deg,#0d1734,#0a1128 40%,#101c42);color:#fff;font-family:Inter,sans-serif;overflow-x:hidden}
 body.locked{overflow:hidden;height:100dvh}
 #dots{position:fixed;inset:0;z-index:0;pointer-events:none}
 .blob{position:fixed;border-radius:50%;filter:blur(80px);opacity:.55;z-index:0;pointer-events:none;animation:float 9s ease-in-out infinite}
 @keyframes float{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(30px,-40px) scale(1.12)}}
 .wrap{position:relative;z-index:2;max-width:1100px;margin:0 auto;padding:0 20px}
+.dotbg{position:absolute;inset:0;background-image:radial-gradient(rgba(147,197,253,.28) 1.6px,transparent 2px);background-size:34px 34px;animation:dotMove 16s linear infinite}
+@keyframes dotMove{to{background-position:34px -34px}}
 
-/* ===== LOADING + LOCK SCREEN ===== */
-#loader{position:fixed;inset:0;z-index:999;background:linear-gradient(180deg,#12215c,#0a1128 70%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;touch-action:none;cursor:grab;will-change:transform;transition:transform .7s cubic-bezier(.2,.8,.2,1)}
-#loader.dragging{transition:none;cursor:grabbing}
-#loader.gone{transform:translateY(-100%)!important;pointer-events:none}
-#loader .dots-bg{position:absolute;inset:0;background-image:radial-gradient(rgba(147,197,253,.35) 2px,transparent 2.5px),radial-gradient(rgba(233,228,214,.25) 1.5px,transparent 2px);background-size:90px 90px,140px 140px;background-position:0 0,45px 70px;animation:dotMove 14s linear infinite}
-@keyframes dotMove{to{background-position:90px -90px,185px -70px}}
-#loader>*{position:relative;z-index:1}
-.load-logo{font-family:'Space Grotesk';font-size:44px;font-weight:700}
-.load-logo span{color:#60a5fa}
-.load-sub{color:#bfdbfe;font-size:14px;letter-spacing:2px}
-.load-bar{width:min(70vw,280px);height:8px;background:rgba(255,255,255,.15);border-radius:99px;overflow:hidden;margin-top:10px}
-.load-fill{height:100%;width:0%;background:linear-gradient(90deg,#3b82f6,#93c5fd);border-radius:99px;transition:width .2s}
-.load-pct{font-family:'Space Grotesk';font-size:20px;font-weight:700;color:#93c5fd}
-.swipe-hint{position:absolute;bottom:38px;left:0;right:0;text-align:center;color:#dbeafe;font-size:14px;font-weight:600;opacity:0;transition:opacity .4s}
-.swipe-hint.show{opacity:1;animation:hintUp 1.6s ease-in-out infinite}
+/* ===== LAYAR 1: LOADING TERMINAL ===== */
+#loader{position:fixed;inset:0;z-index:1000;background:#0a1a4a;display:flex;align-items:center;justify-content:center;padding:20px;transition:opacity .45s,transform .45s}
+#loader.gone{opacity:0;transform:scale(1.04);pointer-events:none}
+.term{position:relative;width:min(94vw,560px);background:#050505;border:3px solid #0a0a0a;border-radius:16px;box-shadow:10px 10px 0 #2563eb;overflow:hidden}
+.term-head{background:#2563eb;color:#fff;font-family:'JetBrains Mono',monospace;font-weight:700;padding:14px 18px;display:flex;justify-content:space-between;align-items:center;letter-spacing:1px}
+.term-head .tdots{display:flex;gap:8px}.term-head .tdots i{width:13px;height:13px;border-radius:50%;background:#fff;display:block}
+.term-body{padding:26px 22px 22px;font-family:'JetBrains Mono',monospace;color:#4ade80;font-size:15px;line-height:2.1;min-height:150px}
+.term-barwrap{padding:0 22px 24px}
+.term-bar{height:26px;border:3px solid #fff;background:#111;overflow:hidden}
+.term-fill{height:100%;width:0%;background:repeating-linear-gradient(45deg,#3b82f6 0 16px,#93c5fd 16px 32px);transition:width .18s linear}
+.term-pct{text-align:right;font-family:'JetBrains Mono',monospace;font-weight:700;margin-top:8px;font-size:16px}
+
+/* ===== LAYAR 2: LOCK SCREEN SWIPE ===== */
+#lock{position:fixed;inset:0;z-index:999;background:linear-gradient(180deg,#0d1d52,#0a1128 75%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;touch-action:none;cursor:grab;will-change:transform;transition:transform .7s cubic-bezier(.2,.8,.2,1);opacity:0;pointer-events:none}
+#lock.show{opacity:1;pointer-events:auto}
+#lock.dragging{transition:none;cursor:grabbing}
+#lock.gone{transform:translateY(-100%)!important;pointer-events:none}
+#lock>*{position:relative;z-index:1}
+.lock-logo{font-family:'Space Grotesk';font-size:52px;font-weight:700;letter-spacing:2px}
+.lock-logo span{color:#60a5fa}
+.lock-name{background:#3b82f6;color:#fff;font-weight:800;letter-spacing:2px;padding:10px 22px;transform:rotate(-1.5deg);box-shadow:5px 5px 0 #050505;font-size:15px}
+.lock-role{font-family:'JetBrains Mono',monospace;color:#dbeafe;letter-spacing:2px;font-size:14px}
+.lock-swipe{margin-top:70px;text-align:center;color:#e2e8f0;font-family:'JetBrains Mono',monospace;letter-spacing:3px;font-size:15px;animation:hintUp 1.6s ease-in-out infinite}
 @keyframes hintUp{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
-.swipe-line{width:52px;height:5px;background:rgba(255,255,255,.7);border-radius:99px;margin:0 auto 12px}
+.lock-line{width:190px;height:5px;background:#e2e8f0;border-radius:99px;margin:16px auto 0;box-shadow:0 3px 0 rgba(0,0,0,.5)}
 
 /* ===== NAV + HERO ===== */
 .nav{position:fixed;top:14px;left:50%;transform:translateX(-50%);width:min(94%,900px);z-index:99;display:flex;justify-content:space-between;align-items:center;padding:12px 18px;border-radius:999px;background:rgba(23,37,84,.55);backdrop-filter:blur(16px);border:1px solid rgba(147,197,253,.3)}
 .nav b{font-family:'Space Grotesk';font-size:20px}.nav b span{color:#60a5fa}
-.nav-btn{display:flex;gap:10px}.nav-btn button{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);color:#fff;width:36px;height:36px;border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.nav-btn button{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);color:#fff;width:36px;height:36px;border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center}
 .nav-btn svg{width:18px;height:18px}
-.hero{padding:104px 0 40px;text-align:center}
-.hang-stage{width:min(92vw,340px);height:620px;margin:0 auto}
+.hero{padding:100px 0 40px;text-align:center}
+.hang-stage{width:min(94vw,360px);height:640px;margin:0 auto}
 #threeCardCanvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab;-webkit-tap-highlight-color:transparent}
 #threeCardCanvas:active{cursor:grabbing}
-.hint{font-size:12px;color:#a5b4fc;margin-top:6px}
+.hint{font-size:12px;color:#a5b4fc;margin-top:4px}
 h1{font-family:'Space Grotesk';font-size:54px;line-height:1.05;margin:22px 0 6px}
 h1 span{background:linear-gradient(90deg,#60a5fa,#93c5fd);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
 .type{color:#93c5fd;font-size:20px;font-weight:600;height:28px}
@@ -54,21 +63,18 @@ h1 span{background:linear-gradient(90deg,#60a5fa,#93c5fd);-webkit-background-cli
 .glass{background:rgba(255,255,255,.09);border:1px solid rgba(147,197,253,.25);border-radius:20px;box-shadow:0 14px 34px rgba(2,6,23,.35)}
 .edu{padding:20px;display:flex;gap:16px;align-items:center;margin-bottom:14px}
 .edu .logo{width:56px;height:56px;border-radius:12px;background:#2563eb;display:flex;align-items:center;justify-content:center;flex-shrink:0}
-.edu .logo svg{width:30px;height:30px}
-.edu p{color:#cbd5e1;margin:4px 0}.edu i{color:#93c5fd;font-style:normal;font-weight:600}
-.stat{padding:20px;display:flex;justify-content:space-between;align-items:flex-start}
-.stat small{color:#cbd5e1}.stat span{font-size:38px;font-weight:800}
-.proj{padding:22px;margin-bottom:14px}.proj h3{font-size:19px;margin:8px 0}.proj p{color:#cbd5e1;font-size:14px;line-height:1.6}
-.proj a,.pf-btn{color:#93c5fd;font-weight:700;display:inline-flex;gap:6px;margin-top:12px;text-decoration:none}
+.edu .logo svg{width:30px;height:30px}.edu p{color:#cbd5e1;margin:4px 0}.edu i{color:#93c5fd;font-style:normal;font-weight:600}
+.stat{padding:20px;display:flex;justify-content:space-between}.stat small{color:#cbd5e1}.stat span{font-size:38px;font-weight:800}
 .music{padding:24px;border-radius:24px}.music h2{font-size:38px;line-height:1.1}.music h2 span{color:#60a5fa}
 .music iframe{width:100%;height:380px;border:0;border-radius:14px;margin-top:16px}
-.pill{display:inline-flex;gap:8px;align-items:center;border:1px solid #60a5fa;color:#fff;padding:10px 16px;border-radius:999px;margin-top:16px;font-size:14px;text-decoration:none}
+.pill{display:inline-flex;border:1px solid #60a5fa;color:#fff;padding:10px 16px;border-radius:999px;margin-top:16px;font-size:14px;text-decoration:none}
 .pf-tabs{display:flex;gap:10px;background:rgba(255,255,255,.08);padding:6px;border-radius:14px;margin:20px 0}
 .pf-tab{flex:1;padding:12px 6px;border:0;background:transparent;color:#bfdbfe;font-weight:700;font-size:14px;cursor:pointer;border-radius:12px}
-.pf-tab.active{background:#2563eb;color:#fff;box-shadow:0 0 20px rgba(37,99,235,.6)}
+.pf-tab.active{background:#2563eb;color:#fff}
 .pf-card{overflow:hidden;margin-bottom:16px}.pf-img{height:160px;display:flex;align-items:center;justify-content:center;background:rgba(59,130,246,.12)}
 .pf-img svg{width:100px;height:100px}.pf-body{padding:18px}.pf-body p{color:#cbd5e1;font-size:14px;line-height:1.6}
 .pf-tag{display:inline-block;background:rgba(59,130,246,.25);color:#bfdbfe;font-size:11px;font-weight:700;padding:5px 10px;border-radius:999px;margin:10px 6px 0 0}
+.pf-btn{color:#93c5fd;font-weight:700;display:inline-flex;margin-top:12px;text-decoration:none}
 .tech-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
 .tech-item{padding:18px 8px;text-align:center}.tech-item img{width:42px;height:42px;object-fit:contain;margin-bottom:10px}.tech-item b{font-size:13px;display:block}
 .komen,.contact{padding:24px;border-radius:24px}.komen>p,.contact>p{color:#cbd5e1;font-size:14px;margin-bottom:18px}
@@ -78,28 +84,37 @@ h1 span{background:linear-gradient(90deg,#60a5fa,#93c5fd);-webkit-background-cli
 .komen-like{background:none;border:1px solid rgba(255,255,255,.25);color:#cbd5e1;padding:6px 12px;border-radius:999px;font-size:12px;cursor:pointer;margin-top:8px}
 .komen-like.liked{color:#f87171;border-color:#f87171}
 label{font-size:14px;display:block;margin:14px 0 8px}
-.inp{display:flex;gap:10px;align-items:center;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.18);border-radius:12px;padding:14px;margin-bottom:10px}
+.inp{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.18);border-radius:12px;padding:14px;margin-bottom:10px}
 .inp input,.inp textarea{background:none;border:0;outline:0;color:#fff;width:100%;font-family:inherit;font-size:15px}
 .inp textarea{height:90px;resize:vertical}.inp input::placeholder,.inp textarea::placeholder{color:#94a3b8}
 .btn{width:100%;background:#2563eb;color:#fff;border:0;padding:16px;border-radius:12px;font-weight:700;font-size:16px;margin-top:14px;cursor:pointer}
 .find{margin-top:26px;border-top:1px solid rgba(255,255,255,.18);padding-top:20px}
 .find a{display:flex;align-items:center;gap:14px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);padding:16px;border-radius:14px;margin-bottom:12px;color:#fff;text-decoration:none}
-.find a svg{width:34px;height:34px;flex-shrink:0}.find small{color:#cbd5e1}.find .arrow{margin-left:auto;color:#cbd5e1}
+.find small{color:#cbd5e1}.find .arrow{margin-left:auto;color:#cbd5e1}
 footer{padding:30px 0;text-align:center;color:#94a3b8;font-size:13px}
-.reveal{opacity:0;transform:translateY(24px);transition:opacity .6s ease-out,transform .6s ease-out}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .6s,transform .6s}
 .reveal.visible{opacity:1;transform:none}
-@media(max-width:480px){h1{font-size:42px}.hang-stage{height:560px}}
+@media(max-width:480px){h1{font-size:42px}.hang-stage{height:580px}.lock-logo{font-size:42px}}
 </style>
 </head>
 <body class="locked">
 
-<div id="loader">
-  <div class="dots-bg"></div>
-  <div class="load-logo">DappakDev<span>.</span></div>
-  <div class="load-sub">DAFFA ANDHIKA PRAJA</div>
-  <div class="load-bar"><div class="load-fill" id="loadFill"></div></div>
-  <div class="load-pct" id="loadPct">0%</div>
-  <div class="swipe-hint" id="swipeHint"><div class="swipe-line"></div>Swipe ke atas buat masuk</div>
+<!-- LAYAR 1: LOADING TERMINAL -->
+<div id="loader"><div class="dotbg"></div>
+  <div class="term">
+    <div class="term-head"><span>INTRO.EXE - TERMINAL</span><span class="tdots"><i></i><i></i><i></i></span></div>
+    <div class="term-body" id="termBody"></div>
+    <div class="term-barwrap"><div class="term-bar"><div class="term-fill" id="termFill"></div></div>
+    <div class="term-pct" id="termPct">0%</div></div>
+  </div>
+</div>
+
+<!-- LAYAR 2: LOCK SCREEN -->
+<div id="lock"><div class="dotbg"></div>
+  <div class="lock-logo">DappakDev<span>.</span></div>
+  <div class="lock-name">DAFFA ANDHIKA PRAJA</div>
+  <div class="lock-role">WEB DEVELOPER ★ VIBE CODER</div>
+  <div class="lock-swipe">SWIPE UP TO OPEN ↑<div class="lock-line"></div></div>
 </div>
 
 <canvas id="dots"></canvas>
@@ -112,7 +127,7 @@ footer{padding:30px 0;text-align:center;color:#94a3b8;font-size:13px}
 
 <section class="hero">
 <div class="hang-stage"><canvas id="threeCardCanvas" aria-label="ID card 3D yang bisa ditarik dan dibalik"></canvas></div>
-<p class="hint">Tarik ke segala arah, lepas biar ngayun | Klik buat balik ke QR</p>
+<p class="hint">Tarik ke kanan card ke kanan, tarik ke kiri card ke kiri | Klik buat balik ke QR</p>
 <h1><span>Welcome to</span><br>My Portfolio</h1>
 <div class="type"><span id="typing"></span></div>
 <p class="bio">Aku suka ngulik hal baru, bereksperimen dengan kode, dan melihat ide random berubah jadi sesuatu yang nyata. Setiap project punya cerita dan prosesnya sendiri :D, dan itu yang bikin semuanya seru buat dijalanin.</p>
@@ -133,8 +148,7 @@ footer{padding:30px 0;text-align:center;color:#94a3b8;font-size:13px}
 <iframe src="https://open.spotify.com/embed/playlist/37i9dQZF1DX4WYpdgoIcn6" loading="lazy" allow="encrypted-media"></iframe></div></section>
 
 <section class="sec"><h2 style="text-align:center;font-size:38px">Portfolio</h2>
-<div class="pf-tabs">
-<button class="pf-tab active" onclick="showTab(event,'pf-proj')">Projects</button>
+<div class="pf-tabs"><button class="pf-tab active" onclick="showTab(event,'pf-proj')">Projects</button>
 <button class="pf-tab" onclick="showTab(event,'pf-tech')">Tech Stack</button></div>
 <div id="pf-proj">
 <div class="pf-card glass"><div class="pf-img"><svg viewBox="0 0 24 24" fill="none" stroke="#93c5fd" stroke-width="1.6"><path d="M3 9l1.5-5h15L21 9"/><path d="M4 9v11h16V9"/><path d="M9 20v-6h6v6"/></svg></div>
@@ -176,44 +190,51 @@ footer{padding:30px 0;text-align:center;color:#94a3b8;font-size:13px}
 
 <script src="https://unpkg.com/lenis@1.1.14/dist/lenis.min.js"></script>
 <script>
-/* ===== SMOOTH SCROLL ===== */
 let lenis=null;
 if(window.Lenis){lenis=new Lenis({duration:1.15,smoothWheel:true});lenis.stop();
-function raf(t){lenis.raf(t);requestAnimationFrame(raf)}requestAnimationFrame(raf);}
+(function raf(t){lenis.raf(t);requestAnimationFrame(raf);})(performance.now());}
 
-/* ===== LOADING + SWIPE UP UNLOCK ===== */
-const loader=document.getElementById('loader'),fill=document.getElementById('loadFill'),
-pct=document.getElementById('loadPct'),hint=document.getElementById('swipeHint');
-let progress=0,ready=false;
-const tick=setInterval(()=>{progress=Math.min(progress+Math.random()*14,ready?100:92);
-fill.style.width=progress+'%';pct.textContent=Math.floor(progress)+'%';
-if(progress>=100){clearInterval(tick);hint.classList.add('show');pct.textContent='Siap!';}},160);
-window.addEventListener('load',()=>{ready=true;});
-setTimeout(()=>{ready=true;},3500);
+/* ===== LAYAR 1: TERMINAL, LALU PINDAH KE LAYAR 2 ===== */
+const loader=document.getElementById('loader'),lock=document.getElementById('lock');
+const lines=["> INITIALIZING DAFFA.EXE...","> LOADING CARD 3D... OK","> MOUNTING PROJECT MODULES... OK","> READY."];
+const termBody=document.getElementById('termBody'),termFill=document.getElementById('termFill'),termPct=document.getElementById('termPct');
+let progress=0,shown=0;
+const tick=setInterval(()=>{
+  progress=Math.min(100,progress+Math.random()*9+3);
+  termFill.style.width=progress+'%';termPct.textContent=Math.floor(progress)+'%';
+  const shouldShow=Math.min(lines.length,Math.floor(progress/26)+1);
+  while(shown<shouldShow){termBody.innerHTML+=lines[shown]+'<br>';shown++;}
+  if(progress>=100){clearInterval(tick);
+    setTimeout(()=>{loader.classList.add('gone');lock.classList.add('show');
+      setTimeout(()=>loader.remove(),500);},450);}
+},150);
+
+/* ===== LAYAR 2: SWIPE UP ===== */
 let startY=null,dragY=0;
-loader.addEventListener('pointerdown',e=>{if(progress<100)return;startY=e.clientY;loader.classList.add('dragging');loader.setPointerCapture(e.pointerId);});
-loader.addEventListener('pointermove',e=>{if(startY===null)return;dragY=Math.min(0,e.clientY-startY);loader.style.transform='translateY('+dragY+'px)';});
-function endSwipe(){if(startY===null)return;loader.classList.remove('dragging');
-if(dragY<-110){unlock();}else{loader.style.transform='translateY(0)';}startY=null;dragY=0;}
-loader.addEventListener('pointerup',endSwipe);loader.addEventListener('pointercancel',endSwipe);
-loader.addEventListener('wheel',e=>{if(progress>=100&&e.deltaY>30)unlock();},{passive:true});
-function unlock(){loader.classList.add('gone');document.body.classList.remove('locked');
-if(lenis)lenis.start();setTimeout(()=>loader.remove(),800);window.dispatchEvent(new Event('unlocked'));}
+lock.addEventListener('pointerdown',e=>{startY=e.clientY;lock.classList.add('dragging');lock.setPointerCapture(e.pointerId);});
+lock.addEventListener('pointermove',e=>{if(startY===null)return;
+  dragY=Math.min(0,e.clientY-startY);lock.style.transform='translateY('+dragY+'px)';});
+function endSwipe(){if(startY===null)return;lock.classList.remove('dragging');
+  if(dragY<-110){unlock();}else{lock.style.transform='translateY(0)';}
+  startY=null;dragY=0;}
+lock.addEventListener('pointerup',endSwipe);lock.addEventListener('pointercancel',endSwipe);
+lock.addEventListener('wheel',e=>{if(e.deltaY>30)unlock();},{passive:true});
+function unlock(){if(lock.classList.contains('gone'))return;
+  lock.classList.add('gone');document.body.classList.remove('locked');
+  if(lenis)lenis.start();setTimeout(()=>lock.remove(),800);
+  window.dispatchEvent(new Event('unlocked'));}
 
-/* ===== POLKADOT DIKIT, BERGERAK PELAN ===== */
+/* ===== POLKADOT ===== */
 const cv=document.getElementById('dots'),ctx=cv.getContext('2d');let W,H,dots=[];
 function rs(){W=cv.width=innerWidth;H=cv.height=innerHeight;
-dots=Array.from({length:42},()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*3+1.2,s:Math.random()*.35+.12,ph:Math.random()*6.28,
-c:Math.random()<.7?'147,197,253':'233,228,214'}));}
+dots=Array.from({length:42},()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*3+1.2,s:Math.random()*.35+.12,ph:Math.random()*6.28,c:Math.random()<.7?'147,197,253':'233,228,214'}));}
 rs();addEventListener('resize',rs);
 (function drawDots(t){ctx.clearRect(0,0,W,H);
 dots.forEach(d=>{d.y-=d.s;if(d.y<-6){d.y=H+6;d.x=Math.random()*W;}
-const x=d.x+Math.sin(t/1600+d.ph)*14;
-ctx.beginPath();ctx.arc(x,d.y,d.r,0,6.29);
+ctx.beginPath();ctx.arc(d.x+Math.sin(t/1600+d.ph)*14,d.y,d.r,0,6.29);
 ctx.fillStyle='rgba('+d.c+','+(.18+Math.sin(t/900+d.ph)*.1)+')';ctx.fill();});
 requestAnimationFrame(drawDots);})(0);
 
-/* ===== TYPING ===== */
 const words=["React & Three.js","3D Creative Developer","Junior Developer","FullStuck","Vibe Coding","Seller Digital Product"];
 let wi=0,ci=0,del=false;
 (function type(){const el=document.getElementById('typing'),w=words[wi];
@@ -222,7 +243,6 @@ if(!del){ci++;if(ci>w.length){del=true;setTimeout(type,1200);return;}}
 else{ci--;if(ci===0){del=false;wi=(wi+1)%words.length;}}
 setTimeout(type,del?40:90);})();
 
-/* ===== TECH STACK ===== */
 const tech=[["Python","python/3776AB"],["TypeScript","typescript/3178C6"],["PHP","php/777BB4"],["HTML","html5/E34F26"],["CSS","css3/1572B6"],["Tailwind CSS","tailwindcss/06B6D4"],["JavaScript","javascript/F7DF1E"],["React","react/61DAFB"],["Next.js","nextdotjs/ffffff"],["Node.js","nodedotjs/339933"],["MySQL","mysql/4479A1"],["PostgreSQL","postgresql/4169E1"],["Supabase","supabase/3ECF8E"],["Firebase","firebase/FFCA28"],["Flutter","flutter/02569B"],["Vercel","vercel/ffffff"],["Git","git/F05032"],["GitHub","github/ffffff"],["Canva","canva/00C4CC"],["Figma","figma/F24E1E"],["VS Code","visualstudiocode/007ACC"],["ChatGPT","openai/ffffff"]];
 document.getElementById('techGrid').innerHTML=tech.map(t=>'<div class="tech-item glass"><img loading="lazy" alt="'+t[0]+'" src="https://cdn.simpleicons.org/'+t[1]+'"><b>'+t[0]+'</b></div>').join('');
 
@@ -249,19 +269,18 @@ document.querySelectorAll('.sec,.pf-card,.edu,.stat').forEach(el=>{el.classList.
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
 const canvas=document.getElementById('threeCardCanvas');
 const scene=new THREE.Scene();
-const camera=new THREE.PerspectiveCamera(38,340/620,.1,100);camera.position.set(0,.2,12.5);
+const camera=new THREE.PerspectiveCamera(38,360/640,.1,100);camera.position.set(0,.1,12.8);
 const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true});
 renderer.setPixelRatio(Math.min(devicePixelRatio,2));
 renderer.outputColorSpace=THREE.SRGBColorSpace;
 renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.12;
-scene.add(new THREE.AmbientLight(0xffffff,1.35));
+scene.add(new THREE.AmbientLight(0xffffff,1.3));
 const key=new THREE.DirectionalLight(0xffffff,2.6);key.position.set(-4,7,8);scene.add(key);
 const rim=new THREE.PointLight(0x60a5fa,20,18);rim.position.set(4,1,4);scene.add(rim);
-const shine=new THREE.PointLight(0xffffff,10,14);shine.position.set(-3,-2,5);scene.add(shine);
+const shine=new THREE.PointLight(0xffffff,9,14);shine.position.set(-3,-2,5);scene.add(shine);
 
-const CW=2.8,CH=4.1,ANCHOR_Y=3.55;
-const pendulum=new THREE.Group();pendulum.position.y=ANCHOR_Y;scene.add(pendulum);
-const cardGroup=new THREE.Group();cardGroup.position.y=-5.05;pendulum.add(cardGroup);
+const CW=2.8,CH=4.1,ANCHOR_Y=3.7,LEN=5.05;
+const cardGroup=new THREE.Group();scene.add(cardGroup);
 
 function cardShape(withHole){
   const w=CW,h=CH,r=.2,x=-w/2,y=-h/2,s=new THREE.Shape();
@@ -280,67 +299,69 @@ const bodyGeo=new THREE.ExtrudeGeometry(cardShape(true),
  {depth:.1,bevelEnabled:true,bevelSize:.035,bevelThickness:.035,bevelSegments:4,curveSegments:16});
 bodyGeo.center();
 cardGroup.add(new THREE.Mesh(bodyGeo,new THREE.MeshPhysicalMaterial(
- {color:0xe9e4d6,roughness:.32,metalness:0,clearcoat:1,clearcoatRoughness:.18})));
+ {color:0xe9e4d6,roughness:.3,clearcoat:1,clearcoatRoughness:.16})));
 
 function faceMesh(tex,back){
   const g=new THREE.ShapeGeometry(cardShape(true),16);
   const pos=g.attributes.position,uv=g.attributes.uv;
   for(let i=0;i<pos.count;i++)uv.setXY(i,(pos.getX(i)+CW/2)/CW,(pos.getY(i)+CH/2)/CH);
   const m=new THREE.Mesh(g,new THREE.MeshPhysicalMaterial(
-   {map:tex,roughness:.38,clearcoat:.9,clearcoatRoughness:.22}));
+   {map:tex,roughness:.36,clearcoat:.9,clearcoatRoughness:.2}));
   m.position.z=back?-.088:.088;if(back)m.rotation.y=Math.PI;return m;
 }
-function baseCtx(){const c=document.createElement('canvas');c.width=700;c.height=1025;const x=c.getContext('2d');
- x.fillStyle='#e9e4d6';x.fillRect(0,0,700,1025);
- x.strokeStyle='rgba(10,26,74,.07)';x.lineWidth=1;
- for(let i=0;i<700;i+=28){x.beginPath();x.moveTo(i,0);x.lineTo(i,1025);x.stroke();}
- for(let i=0;i<1025;i+=28){x.beginPath();x.moveTo(0,i);x.lineTo(700,i);x.stroke();}
- x.fillStyle='rgba(96,165,250,.16)';
- [[70,760,16],[630,210,13],[590,790,10],[95,300,9]].forEach(d=>{x.beginPath();x.arc(d[0],d[1],d[2],0,6.29);x.fill();});
- return[c,x];}
 function txt(x,v,px,py,s,col,w,align){x.fillStyle=col;x.font=(w||900)+' '+s+'px Arial';
  x.textAlign=align||'center';x.textBaseline='middle';x.fillText(v,px,py);}
 
-function frontTexture(){const[c,x]=baseCtx();
- x.fillStyle='#0a1a4a';x.fillRect(28,68,125,42);txt(x,'JUNIOR',90,89,24,'#fff',800);
- txt(x,'SMPN 11',620,80,20,'#0a1a4a',800,'right');txt(x,'BANDAR LAMPUNG',620,104,14,'#0a1a4a',700,'right');
- txt(x,'DEVELOPER',350,172,84,'#0a1a4a');
+/* ISI CARD: FOTO FULL GEDE, LABEL DI POJOK, MUKA BERSIH */
+function frontTexture(){
+ const c=document.createElement('canvas');c.width=700;c.height=1025;const x=c.getContext('2d');
+ x.fillStyle='#e9e4d6';x.fillRect(0,0,700,1025);
  const tex=new THREE.CanvasTexture(c);tex.colorSpace=THREE.SRGBColorSpace;tex.anisotropy=8;
  const img=new Image();
- img.onload=()=>{const b={x:38,y:222,w:624,h:540};
-  const sc=Math.max(b.w/img.width,b.h/img.height),w=img.width*sc,h=img.height*sc;
-  x.save();x.beginPath();x.rect(b.x,b.y,b.w,b.h);x.clip();
-  x.fillStyle='#1e4a7a';x.fillRect(b.x,b.y,b.w,b.h);
-  x.drawImage(img,b.x+(b.w-w)/2,b.y+(b.h-h)/2-10,w,h);
-  let g=x.createLinearGradient(0,b.y+b.h-110,0,b.y+b.h);
-  g.addColorStop(0,'rgba(233,228,214,0)');g.addColorStop(1,'rgba(233,228,214,.95)');
-  x.fillStyle=g;x.fillRect(b.x,b.y+b.h-110,b.w,110);x.restore();
-  x.save();x.translate(225,b.y+b.h-52);x.rotate(-.05);
-  x.fillStyle='#fff';x.fillRect(-170,-22,340,44);txt(x,'DAFFA ANDHIKA PRAJA',0,0,25,'#111',800);x.restore();
-  tex.needsUpdate=true;};
+ img.onload=()=>{
+   const b={x:26,y:150,w:648,h:700};
+   x.save();x.beginPath();x.roundRect(b.x,b.y,b.w,b.h,18);x.clip();
+   x.fillStyle='#1e4a7a';x.fillRect(b.x,b.y,b.w,b.h);
+   const sc=Math.max(b.w/img.width,b.h/img.height),w=img.width*sc,h=img.height*sc;
+   x.drawImage(img,b.x+(b.w-w)/2,b.y,w,h);
+   x.restore();
+   x.strokeStyle='#0a1a4a';x.lineWidth=6;
+   x.beginPath();x.roundRect(b.x,b.y,b.w,b.h,18);x.stroke();
+   x.save();x.translate(128,b.y+44);x.rotate(-.04);
+   x.fillStyle='#fff';x.fillRect(-82,-24,164,48);txt(x,'WEB DEV',0,0,27,'#0a1a4a',800);x.restore();
+   x.save();x.translate(572,b.y+b.h-44);x.rotate(-.03);
+   x.fillStyle='#3b82f6';x.fillRect(-92,-24,184,48);txt(x,'VIBE CODER',0,0,25,'#fff',800);x.restore();
+   tex.needsUpdate=true;
+ };
  img.src='profile.jpg';
- x.save();x.translate(676,480);x.rotate(Math.PI/2);txt(x,'DEVELOPER WEBSITE',0,0,25,'#0a1a4a');x.restore();
- x.fillStyle='#0a1a4a';x.fillRect(0,845,700,180);
- txt(x,'PORTFOLIO',25,905,52,'#fff',900,'left');
- txt(x,"Don't repeat",615,895,20,'#fff',400,'right');txt(x,'yourself',615,925,20,'#fff',400,'right');
- return tex;}
-function backTexture(){const[c,x]=baseCtx();
- txt(x,'SCAN HERE',100,70,26,'#111',900,'left');
- txt(x,'SMPN 11',610,60,20,'#111',800,'right');txt(x,'BANDAR LAMPUNG',610,85,14,'#111',700,'right');
- x.fillStyle='#0a1a4a';x.fillRect(38,120,624,560);x.fillStyle='#fff';x.fillRect(58,140,584,520);
+ x.fillStyle='#0a1a4a';x.fillRect(26,74,140,46);txt(x,'JUNIOR',96,97,25,'#fff',800);
+ txt(x,'SMPN 11 BANDAR LAMPUNG',674,97,21,'#0a1a4a',800,'right');
+ x.fillStyle='#0a1a4a';x.fillRect(0,878,700,147);
+ txt(x,'DAFFA ANDHIKA PRAJA',350,928,42,'#fff',900);
+ txt(x,'PORTFOLIO ★ DEVELOPER',350,976,23,'#93c5fd',700);
+ return tex;
+}
+function backTexture(){
+ const c=document.createElement('canvas');c.width=700;c.height=1025;const x=c.getContext('2d');
+ x.fillStyle='#e9e4d6';x.fillRect(0,0,700,1025);
  const tex=new THREE.CanvasTexture(c);tex.colorSpace=THREE.SRGBColorSpace;tex.anisotropy=8;
+ txt(x,'SCAN HERE',26,92,30,'#0a1a4a',900,'left');
+ txt(x,'SMPN 11',674,80,21,'#0a1a4a',800,'right');
+ txt(x,'BANDAR LAMPUNG',674,106,16,'#0a1a4a',700,'right');
+ x.fillStyle='#0a1a4a';x.fillRect(26,150,648,600);
+ x.fillStyle='#fff';x.fillRect(46,170,608,560);
  const qr=new Image();qr.crossOrigin='anonymous';
- qr.onload=()=>{x.drawImage(qr,100,160,500,480);tex.needsUpdate=true;};
+ qr.onload=()=>{x.drawImage(qr,100,195,500,510);tex.needsUpdate=true;};
  qr.src='https://api.qrserver.com/v1/create-qr-code/?size=500x500&color=0a1a4a&bgcolor=ffffff&data=https://wa.me/6283879195047';
- txt(x,'CONNECT OUR',350,712,30,'#111');txt(x,'SOSMED',350,746,30,'#111');
- x.save();x.translate(676,460);x.rotate(Math.PI/2);txt(x,'DAFFA ANDHIKA PRAJA - JUNIOR DEVELOPER',0,0,25,'#111');x.restore();
- x.fillStyle='#0a1a4a';x.fillRect(38,810,624,80);txt(x,'DAFFA ANDHIKA PRAJA',350,850,30,'#fff');
- txt(x,'PORTFOLIO - 2026',350,950,22,'#111',800);
- return tex;}
+ txt(x,'CONNECT OUR SOSMED',350,798,32,'#0a1a4a',900);
+ x.fillStyle='#0a1a4a';x.fillRect(0,878,700,147);
+ txt(x,'DAFFA ANDHIKA PRAJA',350,928,42,'#fff',900);
+ txt(x,'PORTFOLIO - 2026',350,976,23,'#93c5fd',700);
+ return tex;
+}
 cardGroup.add(faceMesh(frontTexture(),false));
 cardGroup.add(faceMesh(backTexture(),true));
 
-/* Clip + ring masuk lubang */
 const metal=new THREE.MeshStandardMaterial({color:0xd7dae2,metalness:.95,roughness:.16});
 const ring=new THREE.Mesh(new THREE.TorusGeometry(.21,.045,14,36),metal);
 ring.position.set(0,CH/2-.33,0);ring.rotation.y=Math.PI/2;cardGroup.add(ring);
@@ -350,30 +371,73 @@ const clipSlot=new THREE.Mesh(new THREE.BoxGeometry(.4,.1,.18),
  new THREE.MeshStandardMaterial({color:0x334155,metalness:.7,roughness:.35}));
 clipSlot.position.copy(clip.position);cardGroup.add(clipSlot);
 
-/* Tali V dua sisi */
+/* ===== TALI LEMES: VERLET PER SEGMEN, BISA NEKUK ===== */
 function strapTexture(){const c=document.createElement('canvas');c.width=128;c.height=1024;
  const x=c.getContext('2d');x.fillStyle='#0b1226';x.fillRect(0,0,128,1024);
  x.fillStyle='#3b82f6';x.fillRect(0,0,10,1024);x.fillRect(118,0,10,1024);
- x.fillStyle='#fff';x.font='800 52px Arial';x.textAlign='center';x.textBaseline='middle';
+ x.fillStyle='#fff';x.font='800 50px Arial';x.textAlign='center';x.textBaseline='middle';
  x.save();x.translate(64,512);x.rotate(Math.PI/2);x.fillText('DAFFA ANDHIKA PRAJA',0,0);x.restore();
  const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;return t;}
 const strapMat=new THREE.MeshStandardMaterial({map:strapTexture(),roughness:.65,side:THREE.DoubleSide});
-function strap(fromX){
-  const top=new THREE.Vector3(fromX,.25,0),bottom=new THREE.Vector3(0,-2.62,0);
-  const len=top.distanceTo(bottom);
-  const m=new THREE.Mesh(new THREE.BoxGeometry(.34,len,.045),strapMat);
-  m.position.copy(top).add(bottom).multiplyScalar(.5);
-  m.rotation.z=Math.atan2(bottom.x-top.x,-(bottom.y-top.y))*-1;
-  m.rotation.z=Math.atan2(top.x-bottom.x,top.y-bottom.y);
-  pendulum.add(m);
-}
-strap(-1.15);strap(1.15);
 
-/* Fisika pendulum + drag smooth */
-let theta=.22,omega=0,dragging=false,moved=0,downX=0,downY=0,lastTheta=theta,lastT=0;
-let flipTarget=0,flip=0,dropY=3.2,unlocked=false;
+function makeStrap(anchorX){
+  const N=14,pts=[],prev=[];
+  for(let i=0;i<N;i++){const t=i/(N-1);
+    const p=new THREE.Vector3(anchorX*(1-t),ANCHOR_Y+(0.95-ANCHOR_Y)*t,0);
+    pts.push(p);prev.push(p.clone());}
+  const segLen=pts[0].distanceTo(pts[N-1])/(N-1)*1.04;
+  const geo=new THREE.BufferGeometry();
+  const positions=new Float32Array(N*2*3),uvs=new Float32Array(N*2*2),idx=[];
+  for(let i=0;i<N;i++){uvs.set([0,i/(N-1),1,i/(N-1)],i*4);
+    if(i<N-1){const a=i*2;idx.push(a,a+1,a+2,a+1,a+3,a+2);}}
+  geo.setAttribute('position',new THREE.BufferAttribute(positions,3));
+  geo.setAttribute('uv',new THREE.BufferAttribute(uvs,2));
+  geo.setIndex(idx);
+  const mesh=new THREE.Mesh(geo,strapMat);mesh.frustumCulled=false;scene.add(mesh);
+  return{anchor:new THREE.Vector3(anchorX,ANCHOR_Y+.15,0),pts,prev,segLen,geo,N};
+}
+const straps=[makeStrap(-1.15),makeStrap(1.15)];
+
+function updateStrap(s,clipPos,dt){
+  const g=-14*dt*dt;
+  for(let i=1;i<s.N-1;i++){
+    const p=s.pts[i],pr=s.prev[i];
+    const vx=(p.x-pr.x)*.96,vy=(p.y-pr.y)*.96,vz=(p.z-pr.z)*.96;
+    pr.copy(p);p.x+=vx;p.y+=vy+g;p.z+=vz;
+  }
+  s.pts[0].copy(s.anchor);
+  s.pts[s.N-1].lerp(clipPos,.65);
+  for(let k=0;k<5;k++){
+    s.pts[0].copy(s.anchor);
+    for(let i=0;i<s.N-1;i++){
+      const a=s.pts[i],b=s.pts[i+1];
+      const dx=b.x-a.x,dy=b.y-a.y,dz=b.z-a.z;
+      const d=Math.sqrt(dx*dx+dy*dy+dz*dz)||.0001;
+      const diff=(d-s.segLen)/d;
+      if(i===0){b.x-=dx*diff;b.y-=dy*diff;b.z-=dz*diff;}
+      else if(i===s.N-2){a.x+=dx*diff;a.y+=dy*diff;a.z+=dz*diff;}
+      else{a.x+=dx*diff*.5;a.y+=dy*diff*.5;a.z+=dz*diff*.5;
+           b.x-=dx*diff*.5;b.y-=dy*diff*.5;b.z-=dz*diff*.5;}
+    }
+    s.pts[s.N-1].lerp(clipPos,.5);
+  }
+  const pos=s.geo.attributes.position.array,W=.17;
+  for(let i=0;i<s.N;i++){
+    const p=s.pts[i];
+    const q=s.pts[Math.min(i+1,s.N-1)],r=s.pts[Math.max(i-1,0)];
+    let tx=q.x-r.x,ty=q.y-r.y;const tl=Math.sqrt(tx*tx+ty*ty)||1;tx/=tl;ty/=tl;
+    pos.set([p.x+ty*W,p.y-tx*W,p.z,p.x-ty*W,p.y+tx*W,p.z],i*6);
+  }
+  s.geo.attributes.position.needsUpdate=true;
+  s.geo.computeVertexNormals();
+}
+
+/* ===== GERAK CARD: ARAH BENER, ADA TWIST + MIRING NATURAL ===== */
+let theta=.18,omega=0,twist=0,dragging=false,moved=0,downX=0,downY=0,lastTheta=theta,lastT=0;
+let flipTarget=0,flip=0,dropY=3.4,unlocked=false;
 addEventListener('unlocked',()=>unlocked=true);
-const ray=new THREE.Raycaster(),ptr=new THREE.Vector2(),plane=new THREE.Plane(new THREE.Vector3(0,0,1),0),hit=new THREE.Vector3();
+const ray=new THREE.Raycaster(),ptr=new THREE.Vector2(),
+plane=new THREE.Plane(new THREE.Vector3(0,0,1),0),hit=new THREE.Vector3();
 function pointerAngle(e){const r=canvas.getBoundingClientRect();
  ptr.x=((e.clientX-r.left)/r.width)*2-1;ptr.y=-((e.clientY-r.top)/r.height)*2+1;
  ray.setFromCamera(ptr,camera);ray.ray.intersectPlane(plane,hit);
@@ -382,29 +446,33 @@ canvas.addEventListener('pointerdown',e=>{dragging=true;moved=0;downX=e.clientX;
  lastTheta=theta;lastT=performance.now();omega=0;canvas.setPointerCapture(e.pointerId);});
 canvas.addEventListener('pointermove',e=>{if(!dragging)return;
  moved=Math.max(moved,Math.abs(e.clientX-downX)+Math.abs(e.clientY-downY));
- const target=THREE.MathUtils.clamp(pointerAngle(e),-1.15,1.15);
- theta+=(target-theta)*.55;
+ const target=THREE.MathUtils.clamp(pointerAngle(e),-1.1,1.1);
+ theta+=(target-theta)*.5;
  const now=performance.now(),dt=Math.max(1,now-lastT)/1000;
  omega=THREE.MathUtils.clamp((theta-lastTheta)/dt,-6,6);
  lastTheta=theta;lastT=now;});
 function release(){if(!dragging)return;dragging=false;
- if(moved<8){flipTarget=flipTarget===0?Math.PI:0;omega+=.35;}}
+ if(moved<8){flipTarget=flipTarget===0?Math.PI:0;omega+=.3;}}
 canvas.addEventListener('pointerup',release);canvas.addEventListener('pointercancel',release);
 
-function resize(){const w=canvas.clientWidth||340,h=canvas.clientHeight||620;
+function resize(){const w=canvas.clientWidth||360,h=canvas.clientHeight||640;
  renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();}
 new ResizeObserver(resize).observe(canvas);resize();
 
-const clock=new THREE.Clock();
+const clock=new THREE.Clock(),clipWorld=new THREE.Vector3();
 (function animate(){requestAnimationFrame(animate);
- const dt=Math.min(clock.getDelta(),.033);
- if(unlocked&&dropY>0)dropY=Math.max(0,dropY-dt*5.2);
- if(!dragging){omega+=(-9.8/3.4)*Math.sin(theta)*dt;omega*=Math.pow(.32,dt);theta+=omega*dt;}
- pendulum.rotation.z=-theta;
- pendulum.position.y=ANCHOR_Y+dropY;
+ const dt=Math.min(clock.getDelta(),.033),t=performance.now()/1000;
+ if(unlocked&&dropY>0)dropY=Math.max(0,dropY-dt*5.4);
+ if(!dragging){omega+=(-9.8/3.2)*Math.sin(theta)*dt;omega*=Math.pow(.35,dt);theta+=omega*dt;}
+ const cx=Math.sin(theta)*LEN,cy=ANCHOR_Y-Math.cos(theta)*LEN+dropY;
+ cardGroup.position.set(cx,cy,0);
+ cardGroup.rotation.z=theta*.88;
  flip+=(flipTarget-flip)*Math.min(1,dt*7.5);
- cardGroup.rotation.y=flip;
- cardGroup.rotation.x=Math.sin(performance.now()/1400)*.035;
+ twist+=(THREE.MathUtils.clamp(omega*.22,-.55,.55)-twist)*Math.min(1,dt*4);
+ cardGroup.rotation.y=flip+twist+Math.sin(t*.9)*.05;
+ cardGroup.rotation.x=THREE.MathUtils.clamp(-omega*.06,-.2,.2)+Math.sin(t*1.3)*.03;
+ clipWorld.set(cx-Math.sin(theta*.88)*(CH/2+.18),cy+Math.cos(theta*.88)*(CH/2+.18),0);
+ straps.forEach(s=>updateStrap(s,clipWorld,dt));
  renderer.render(scene,camera);})();
 </script>
 </body>
